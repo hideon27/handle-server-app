@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/selectItem"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="10dp"
+    >
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="275dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/edit_text_bg"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        >
+
+        <TextView
+            android:id="@+id/pictureName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="名称："
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="10dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/pictureNameContent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="名称"
+            android:layout_marginStart="10dp"
+            app:layout_constraintTop_toTopOf="@+id/pictureName"
+            app:layout_constraintStart_toEndOf="@+id/pictureName" />
+
+        <TextView
+            android:id="@+id/sidName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="所属岩芯："
+            android:layout_marginStart="50dp"
+            app:layout_constraintTop_toBottomOf="@+id/pictureName"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/sidNameContent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="岩芯名称"
+            android:layout_marginStart="10dp"
+            app:layout_constraintTop_toTopOf="@+id/sidName"
+            app:layout_constraintStart_toEndOf="@+id/sidName" />
+
+        <TextView
+            android:id="@+id/start"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="开始长度："
+            android:layout_marginStart="50dp"
+            app:layout_constraintTop_toBottomOf="@+id/sidName"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/startContent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="长度"
+            android:layout_marginStart="10dp"
+            app:layout_constraintTop_toTopOf="@+id/start"
+            app:layout_constraintStart_toEndOf="@+id/start" />
+
+        <TextView
+            android:id="@+id/end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="结束长度："
+            android:layout_marginStart="50dp"
+            android:layout_marginBottom="10dp"
+            app:layout_constraintTop_toBottomOf="@+id/start"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            />
+
+        <TextView
+            android:id="@+id/endContent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="长度"
+            android:layout_marginStart="10dp"
+            app:layout_constraintTop_toTopOf="@+id/end"
+            app:layout_constraintStart_toEndOf="@+id/end"
+
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

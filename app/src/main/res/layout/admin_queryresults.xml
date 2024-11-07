@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="搜索结果"
+        android:textColor="@color/white"
+        android:textSize="25sp"
+        android:paddingStart="50dp"
+        android:paddingBottom="7dp"
+        android:gravity="bottom"
+        android:background="@color/button"
+        tools:ignore="RtlCompat,RtlSymmetry" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/title"
+        >
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/selectResultItemsUsers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            >
+
+        </androidx.recyclerview.widget.RecyclerView>
+
+    </ScrollView>
+
+
+
+
+</RelativeLayout>
+
+
