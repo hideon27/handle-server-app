@@ -71,8 +71,7 @@ public class Login extends AppCompatActivity {
         String loginUrlAdmin = new ConnectionUrl().getUrl()+"/post/adminLogin";
         // 创建JSON请求
         if (isUser){
-        return new JsonObjectRequest(Request.Method.POST, loginUrl, userJson,
-            response -> {
+        return new JsonObjectRequest(Request.Method.POST, loginUrl, userJson, response -> {
                 // 处理登录成功的响应
                 String token = null;
                 JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);

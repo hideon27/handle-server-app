@@ -107,7 +107,7 @@ public class AdminQueryResult extends AppCompatActivity {
 
         }
 
-        Log.e("adminQueryResults", Url);
+        //Log.e("adminQueryResults", Url);
         JsonObjectRequest jsonObjectRequest = getJsonObjectRequest(Url);
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
 

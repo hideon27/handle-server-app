@@ -31,6 +31,7 @@ import com.android.volley.toolbox.HttpHeaderParser;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.example.myapplicationjava.VelloyTool.VolleyMultipartRequest;
+import com.example.myapplicationjava.tools.JsonResponseHandler;
 import com.example.myapplicationjava.tools.MyApplication;
 
 import org.json.JSONArray;
@@ -52,6 +53,8 @@ public class TakePhoto extends AppCompatActivity {
     private int checkedItem = 0; // 岩芯默认选中的item
     private Uri imageUri;
     private ImageView image;
+
+    private String imageUploadPath ="C:/Users/hideon27/IdeaProjects/handle/src/main/resources/pictures/" ;
 
     //五个按钮的控件
     private Button uploadPhotoButton, takePhotoButton, detectPicture, upload, SID_choose;
@@ -92,6 +95,7 @@ public class TakePhoto extends AppCompatActivity {
 
         //detect核心功能，暂时直接返回
         detectPicture.setOnClickListener(v -> {
+            // todo  将 调用检测api返回数据
             m_type.setText("表层");
         });
 
@@ -173,31 +177,55 @@ public class TakePhoto extends AppCompatActivity {
 
         //String url = "http://118.178.138.167:3000/getStratumName";
         String url = new ConnectionUrl().getUrl()+"/getStratumName";
-
-        // 创建StringRequest来发送请求
-        StringRequest stringRequest = new StringRequest(Request.Method.GET, url,
-                response -> {
-                    try {
-                        JSONArray jsonArray = new JSONArray(response);
-                        String[] StratumNames = new String[jsonArray.length()];
-                        String[] StratumId = new String[jsonArray.length()];
-                        for (int i = 0; i < jsonArray.length(); i++) {
-                            JSONObject jsonObject = jsonArray.getJSONObject(i);
-                            StratumNames[i] = jsonObject.getString("stratum_name");
-                            StratumId[i] = jsonObject.getString("stratum_id");
-                        }
-                        // 在数据准备好后显示对话框
-                        showRadioButtonDialog(StratumNames, StratumId);
-                    } catch (JSONException e) {
-                        e.printStackTrace();
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, url, null ,response -> {
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if (apiResponse.isSuccess()) {
+                try {
+                    JSONArray jsonArray = apiResponse.getData().getJSONArray("result");
+                    String[] StratumNames = new String[jsonArray.length()];
+                    String[] StratumId = new String[jsonArray.length()];
+                    for (int i = 0; i < jsonArray.length(); i++) {
+                        JSONObject jsonObject = jsonArray.getJSONObject(i);
+                        StratumNames[i] = jsonObject.getString("stratum_name");
+                        StratumId[i] = jsonObject.getString("stratum_id");
                     }
-                }, error -> {
-            // 处理错误
-            Log.e("Network Error", "Problem with the server", error);
+                    // 在数据准备好后显示对话框
+                    showRadioButtonDialog(StratumNames, StratumId);
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+            else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
+        }, error -> {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
         });
 
+//        StringRequest stringRequest = new StringRequest(Request.Method.GET, url,
+//                response -> {
+//                    try {
+//                        JSONArray jsonArray = new JSONArray(response);
+//                        String[] StratumNames = new String[jsonArray.length()];
+//                        String[] StratumId = new String[jsonArray.length()];
+//                        for (int i = 0; i < jsonArray.length(); i++) {
+//                            JSONObject jsonObject = jsonArray.getJSONObject(i);
+//                            StratumNames[i] = jsonObject.getString("stratum_name");
+//                            StratumId[i] = jsonObject.getString("stratum_id");
+//                        }
+//                        // 在数据准备好后显示对话框
+//                        showRadioButtonDialog(StratumNames, StratumId);
+//                    } catch (JSONException e) {
+//                        e.printStackTrace();
+//                    }
+//                }, error -> {
+//            // 处理错误
+//            Log.e("Network Error", "Problem with the server", error);
+//        });
         // 添加请求到队列
-        MyApplication.getInstance().getRequestQueue().add(stringRequest);
+        MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
     }
     private void showRadioButtonDialog(String[] StratumNames, String[] StratumId) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -245,10 +273,7 @@ public class TakePhoto extends AppCompatActivity {
             return;
         }
 
-
         //数据初始化完成
-
-
         BitmapDrawable drawable = (BitmapDrawable) image.getDrawable();
         Bitmap bitmap = drawable.getBitmap();
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -256,12 +281,9 @@ public class TakePhoto extends AppCompatActivity {
         byte[] imageBytes = byteArrayOutputStream.toByteArray();
 
         //将image转化为可上传的字节数组
-
-
         //获取token
         SharedPreferences sharedPreferences = getSharedPreferences("MyApplicationJava", MODE_PRIVATE);
         String token = sharedPreferences.getString("token", "");
-
 
         /*String imageID = String.valueOf(photo_name.hashCode());
         // 创建Random对象
@@ -273,7 +295,7 @@ public class TakePhoto extends AppCompatActivity {
         JSONObject jsonObject = new JSONObject();
         try {
             jsonObject.put("IMAGE_NAME", photoName);
-            jsonObject.put("IMAGE_PATH", "C:/Users/hideon27/Desktop/pictures/" +photoName + ".jpg");
+            jsonObject.put("IMAGE_PATH", imageUploadPath +photoName + ".jpg");
             jsonObject.put("IMAGE_SID", SID);
             jsonObject.put("IMA_START", mStart);
             jsonObject.put("IMA_END", mEnd);
@@ -295,47 +317,21 @@ public class TakePhoto extends AppCompatActivity {
     private JsonObjectRequest getJsonObjectRequest(JSONObject jsonObject, String token, final byte[] imageBytes, final String photoName) {
         //String uploadURL = "http://118.178.138.167:3000/post/upload";
         String uploadURL = new ConnectionUrl().getUrl()+"/post/upload";
-
-
-        return new JsonObjectRequest(Request.Method.POST, uploadURL, jsonObject,
-            response -> {
-
-                String message;
-                try {
-                    message = response.getString("message");
-                } catch (JSONException e) {
-                    throw new RuntimeException(e);
-                }
-                // 处理插入成功的响应
-                Toast.makeText(TakePhoto.this, message, Toast.LENGTH_SHORT).show();
-
+        return new JsonObjectRequest(Request.Method.POST, uploadURL, jsonObject, response -> {
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if (apiResponse.isSuccess()) {
+                Toast.makeText(TakePhoto.this, "上传数据库成功", Toast.LENGTH_SHORT).show();
                 VolleyMultipartRequest volleyMultipartRequest = getVolleyMultipartRequest(imageBytes, photoName);
                 MyApplication.getInstance().getRequestQueue().add(volleyMultipartRequest);
-
-
-            }, error -> {
-
-                String errorMessage = "插入失败：";
-                if (error.networkResponse != null) {
-                    try {
-                        // 尝试从错误响应体中解析JSON
-                        String responseBody = new String(error.networkResponse.data, StandardCharsets.UTF_8);
-                        JSONObject errorObject = new JSONObject(responseBody);
-                        // 获取服务器返回的错误消息
-                        errorMessage += errorObject.getString("message");
-                    } catch (JSONException e) {
-                        // 如果解析JSON失败或字符编码问题
-                        errorMessage += "无法解析错误消息";
-                    }
-                } else {
-                    // 如果没有网络响应体，使用VolleyError的消息
-                    errorMessage += error.getMessage();
-                }
-
-            Toast.makeText(TakePhoto.this, errorMessage, Toast.LENGTH_SHORT).show();
-            Log.e("RegisterActivity", errorMessage);
-
-        }) {
+            }
+            else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
+        }, error -> {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
+        }){
             @Override
             public Map<String, String> getHeaders() {
                 Map<String, String> headers = new HashMap<>();
@@ -350,42 +346,51 @@ public class TakePhoto extends AppCompatActivity {
         //String uploadImageURL = "http://118.178.138.167:3000/uploadimage";
         String uploadImageURL = new ConnectionUrl().getUrl()+"/uploadimage";
 
-        return new VolleyMultipartRequest(uploadImageURL, imageBytes, photoName,
-            response -> {
-
-                try {
-                    // 将字节数组转换为字符串
-                    String jsonResponse = new String(response.data, HttpHeaderParser.parseCharset(response.headers));
-
-                    // 解析 JSON 字符串为 JSON 对象
-                    JSONObject jsonObject = new JSONObject(jsonResponse);
-
-                    // 从 JSON 对象中获取数据
-                    String class_indict = jsonObject.getString("class_indict");
-                    String prob = jsonObject.getString("prob");
-                    Toast.makeText(this, class_indict+":"+prob, Toast.LENGTH_LONG).show();
-
-                } catch (UnsupportedEncodingException | JSONException e) {
-                    Log.e("res",e.toString());
-                }
-
-                //Toast.makeText(this, class_indict+":"+prob, Toast.LENGTH_SHORT).show();
-
-                //Toast.makeText(this, "图片上传成功", Toast.LENGTH_SHORT).show();
-                // 返回登录页面
-                Intent intent = new Intent(TakePhoto.this, FunctionSelectActivity.class);
-                startActivity(intent);
-                finish(); // 关闭当前页面
-
-            },
-            error -> {
-
-                String errorMessage = "上载失败：";
-
-                Toast.makeText(this, errorMessage, Toast.LENGTH_LONG).show();
-                Log.e("RegisterActivity", String.valueOf(error));
-
-            });
+        return new VolleyMultipartRequest(uploadImageURL, imageBytes, photoName, response -> {
+            try {
+                String jsonResponse = new String(response.data, HttpHeaderParser.parseCharset(response.headers));
+                JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(new JSONObject(jsonResponse));
+                JSONObject jsonObject = apiResponse.getData();
+                // 从 JSON 对象中获取数据
+                String class_indict = jsonObject.getString("class_indict");
+                String prob = jsonObject.getString("prob");
+                Toast.makeText(this, class_indict+":"+prob, Toast.LENGTH_LONG).show();
+            } catch (UnsupportedEncodingException | JSONException e) {
+                Log.e("res",e.toString());
+            }
+            // 返回登录页面
+            Intent intent = new Intent(TakePhoto.this, FunctionSelectActivity.class);
+            startActivity(intent);
+            finish(); // 关闭当前页面
+        },
+                error -> {
+                    String errorMessage = "上载失败：";
+                    Toast.makeText(this, errorMessage, Toast.LENGTH_LONG).show();
+                    Log.e("RegisterActivity", String.valueOf(error));
+                });
+//        return new VolleyMultipartRequest(uploadImageURL, imageBytes, photoName, response -> {
+//                try {
+//                    // 将字节数组转换为字符串
+//                    String jsonResponse = new String(response.data, HttpHeaderParser.parseCharset(response.headers));
+//                    // 解析 JSON 字符串为 JSON 对象
+//                    JSONObject jsonObject = new JSONObject(jsonResponse);
+//                    // 从 JSON 对象中获取数据
+//                    String class_indict = jsonObject.getString("class_indict");
+//                    String prob = jsonObject.getString("prob");
+//                    Toast.makeText(this, class_indict+":"+prob, Toast.LENGTH_LONG).show();
+//                } catch (UnsupportedEncodingException | JSONException e) {
+//                    Log.e("res",e.toString());
+//                }
+//                // 返回登录页面
+//                Intent intent = new Intent(TakePhoto.this, FunctionSelectActivity.class);
+//                startActivity(intent);
+//                finish(); // 关闭当前页面
+//            },
+//            error -> {
+//                String errorMessage = "上载失败：";
+//                Toast.makeText(this, errorMessage, Toast.LENGTH_LONG).show();
+//                Log.e("RegisterActivity", String.valueOf(error));
+//            });
     }
 
 }

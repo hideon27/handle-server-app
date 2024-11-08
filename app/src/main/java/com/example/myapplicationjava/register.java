@@ -13,6 +13,7 @@ import android.widget.Toast;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
+import com.example.myapplicationjava.tools.JsonResponseHandler;
 import com.example.myapplicationjava.tools.MyApplication;
 
 import org.json.JSONArray;
@@ -70,30 +71,30 @@ public class register extends AppCompatActivity {
         //String url = "http://118.178.138.167:3000/getEngineeringTeamName";
         String url = new ConnectionUrl().getUrl()+"/getEngineeringTeamName";
 
-        // 创建StringRequest来发送请求
-        StringRequest stringRequest = new StringRequest(Request.Method.GET, url,
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, url, null,
             response -> {
-
-                try {
-                    //这里没有执行
-                    JSONArray jsonArray = new JSONArray(response);
-                    String[] teamNames = new String[jsonArray.length()];
-                    for (int i = 0; i < jsonArray.length(); i++) {
-                        JSONObject jsonObject = jsonArray.getJSONObject(i);
-                        teamNames[i] = jsonObject.getString("engineering_team_name");
+                JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+                if (apiResponse.isSuccess()) {
+                    try {
+                        JSONArray jsonArray = apiResponse.getData().getJSONArray("result");
+                        String[] teamNames = new String[jsonArray.length()];
+                        for (int i = 0; i < jsonArray.length(); i++) {
+                            JSONObject jsonObject = jsonArray.getJSONObject(i);
+                            teamNames[i] = jsonObject.getString("engineering_team_name");
                     }
-                    // 在数据准备好后显示对话框
                     showRadioButtonDialog(teamNames);
                 } catch (JSONException e) {
                     e.printStackTrace();
+                }}
+                else {
+                    Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                    Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
                 }
             }, error -> {
-            // 处理错误
-            Log.e("Network Error", "Problem with the server", error);
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
         });
-
-        // 添加请求到队列
-        MyApplication.getInstance().getRequestQueue().add(stringRequest);
+        MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
     }
 
     private void showRadioButtonDialog(String[] teams) {
@@ -116,8 +117,6 @@ public class register extends AppCompatActivity {
 
         //String registerUrl = "http://118.178.138.167:3000/post/register";    //注册请求的Url
         String registerUrl = new ConnectionUrl().getUrl()+"/post/register";
-
-
         String username = editTextUsername.getText().toString().trim();
         String password = editTextPassword.getText().toString().trim();
         String name = editTextName.getText().toString().trim();
@@ -127,8 +126,6 @@ public class register extends AppCompatActivity {
         String email = editTextEmail.getText().toString().trim();
         String tel = editTextTel.getText().toString().trim();
         String en = editTextEn.getText().toString().trim();
-
-
         //获取性别
         int selectedId = radioGroupSex.getCheckedRadioButtonId();
         if (selectedId != -1) {
@@ -139,7 +136,6 @@ public class register extends AppCompatActivity {
             Toast.makeText(this,"请选择性别",Toast.LENGTH_SHORT).show();
             return;
         }
-
 
         // 检查信息是否合法
         if (username.isEmpty() || password.isEmpty() || name.isEmpty() || number.isEmpty() ||
@@ -178,7 +174,6 @@ public class register extends AppCompatActivity {
             return;
         }
 
-
         // 构造 JSON 请求体
         JSONObject jsonObject = new JSONObject();
         try {
@@ -198,44 +193,26 @@ public class register extends AppCompatActivity {
         // 发送注册请求
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.POST, registerUrl, jsonObject,
             response -> {
-
                 String message = null;
-                try {
-                    message = response.getString("message");
-                } catch (JSONException e) {
-                    throw new RuntimeException(e);
-                }
-
-                // 处理注册成功的响应
-                Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
-                // 返回登录页面
-                Intent intent = new Intent(this, Login.class);
-                startActivity(intent);
-                finish(); // 关闭当前页面
-
-            }, error -> {
-
-                String errorMessage = "注册失败：";
-                if (error.networkResponse != null) {
+                JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+                if (apiResponse.isSuccess()) {
                     try {
-                        // 尝试从错误响应体中解析JSON
-                        String responseBody = new String(error.networkResponse.data, StandardCharsets.UTF_8);
-                        JSONObject errorObject = new JSONObject(responseBody);
-                        // 获取服务器返回的错误消息
-                        errorMessage += errorObject.getString("message");
+                        message = apiResponse.getData().getString("result");
                     } catch (JSONException e) {
-                        // 如果解析JSON失败或字符编码问题
-                        errorMessage += "无法解析错误消息";
+                        e.printStackTrace();
                     }
+                    Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(this, Login.class);
+                    startActivity(intent);
+                    finish();
                 } else {
-                    // 如果没有网络响应体，使用VolleyError的消息
-                    errorMessage += error.getMessage();
+                    Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                    Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
                 }
-
-                Toast.makeText(register.this, errorMessage, Toast.LENGTH_SHORT).show();
-                Log.e("RegisterActivity", errorMessage);
+            }, error -> {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
             });
-
         // 将请求添加到请求队列中
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
     }

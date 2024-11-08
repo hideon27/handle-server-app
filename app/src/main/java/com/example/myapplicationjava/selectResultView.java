@@ -20,6 +20,7 @@ import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.JsonRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.bumptech.glide.Glide;
+import com.example.myapplicationjava.tools.JsonResponseHandler;
 import com.example.myapplicationjava.tools.MyApplication;
 
 import org.json.JSONArray;
@@ -67,46 +68,78 @@ public class selectResultView extends AppCompatActivity {
         //String Url = "http://118.178.138.167:3000/change/showImageInfo?imageName=" + pictureName;
         String Url = new ConnectionUrl().getUrl()+"/change/showImageInfo?imageName=" + pictureName;
 
-        StringRequest stringRequest = new StringRequest(Request.Method.GET, Url, response -> {
 
-            JSONArray jsonArray;
-            JSONObject jsonObject;
-
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, Url,null, response -> {
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
             String name, path, time, uploader, sid, start, end, depth, type;
-
-            try {
-                jsonArray = new JSONArray(response);
-                jsonObject = jsonArray.getJSONObject(0);
-                name = jsonObject.getString("image_name");
-                path = jsonObject.getString("image_path");
-                time = jsonObject.getString("upload_time");
-                uploader = jsonObject.getString("uploader_num");
-                sid = jsonObject.getString("image_sid");
-                start = jsonObject.getString("ima_start");
-                end = jsonObject.getString("ima_end");
-                depth = jsonObject.getString("ima_depth");
-                type = jsonObject.getString("s_type");
-
-                showImage(name);
-
-                photoNameShow.setText(name);
-                sidShow.setText(sid);
-                startShow.setText(start);
-                endShow.setText(end);
-                depthShow.setText(depth);
-                typeShow.setText(type);
-                timeShow.setText(time);
-                uploaderShow.setText(uploader); //展示好
-
-            } catch (JSONException e) {
-                throw new RuntimeException(e);
+            if (apiResponse.isSuccess()) {
+                try {
+                    JSONObject jsonObject = apiResponse.getData().getJSONArray("result").getJSONObject(0);
+                    name = jsonObject.getString("image_name");
+                    path = jsonObject.getString("image_path");
+                    time = jsonObject.getString("upload_time");
+                    uploader = jsonObject.getString("uploader_num");
+                    sid = jsonObject.getString("image_sid");
+                    start = jsonObject.getString("ima_start");
+                    end = jsonObject.getString("ima_end");
+                    depth = jsonObject.getString("ima_depth");
+                    type = jsonObject.getString("s_type");
+                    showImage(name);
+                    photoNameShow.setText(name);
+                    sidShow.setText(sid);
+                    startShow.setText(start);
+                    endShow.setText(end);
+                    depthShow.setText(depth);
+                    typeShow.setText(type);
+                    timeShow.setText(time);
+                    uploaderShow.setText(uploader); //展示好
+                }catch (JSONException e) {
+                    e.printStackTrace();
+                }
             }
-
+            else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
         }, error -> {
-
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
         });
 
-        MyApplication.getInstance().getRequestQueue().add(stringRequest);
+//        StringRequest stringRequest = new StringRequest(Request.Method.GET, Url, response -> {
+//            JSONArray jsonArray;
+//            JSONObject jsonObject;
+//            String name, path, time, uploader, sid, start, end, depth, type;
+//            try {
+//                jsonArray = new JSONArray(response);
+//                jsonObject = jsonArray.getJSONObject(0);
+//                name = jsonObject.getString("image_name");
+//                path = jsonObject.getString("image_path");
+//                time = jsonObject.getString("upload_time");
+//                uploader = jsonObject.getString("uploader_num");
+//                sid = jsonObject.getString("image_sid");
+//                start = jsonObject.getString("ima_start");
+//                end = jsonObject.getString("ima_end");
+//                depth = jsonObject.getString("ima_depth");
+//                type = jsonObject.getString("s_type");
+//
+//                showImage(name);
+//
+//                photoNameShow.setText(name);
+//                sidShow.setText(sid);
+//                startShow.setText(start);
+//                endShow.setText(end);
+//                depthShow.setText(depth);
+//                typeShow.setText(type);
+//                timeShow.setText(time);
+//                uploaderShow.setText(uploader); //展示好
+//            } catch (JSONException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }, error -> {
+//        });
+
+        MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
 
         changeInfo.setOnClickListener(v -> changInfoMethod());
         saveInfo.setOnClickListener(v -> saveInfoMethod());
@@ -158,37 +191,25 @@ public class selectResultView extends AppCompatActivity {
         }
 
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.POST, Url, jsonObject, response -> {
-
-            Toast.makeText(this, "修改成功！", Toast.LENGTH_SHORT).show();
-            photoNameShow.setFocusable(false);
-            sidShow.setFocusable(false);
-            startShow.setFocusable(false);
-            endShow.setFocusable(false);
-            depthShow.setFocusable(false);
-            typeShow.setFocusable(false);
-            nameOld = null;
-            isChange = false;
-
-        }, error -> {
-            String errorMessage = "修改失败：";
-            if (error.networkResponse != null) {
-                try {
-                    // 尝试从错误响应体中解析JSON
-                    String responseBody = new String(error.networkResponse.data, StandardCharsets.UTF_8);
-                    JSONObject errorObject = new JSONObject(responseBody);
-                    // 获取服务器返回的错误消息
-                    errorMessage += errorObject.getString("message");
-                } catch (JSONException e) {
-                    // 如果解析JSON失败或字符编码问题
-                    errorMessage += "无法解析错误消息";
-                }
-            } else {
-                // 如果没有网络响应体，使用VolleyError的消息
-                errorMessage += error.getMessage();
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if (apiResponse.isSuccess()) {
+                Toast.makeText(this, "修改成功！", Toast.LENGTH_SHORT).show();
+                photoNameShow.setFocusable(false);
+                sidShow.setFocusable(false);
+                startShow.setFocusable(false);
+                endShow.setFocusable(false);
+                depthShow.setFocusable(false);
+                typeShow.setFocusable(false);
+                nameOld = null;
+                isChange = false;
             }
-
-            Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show();
-            Log.e("RegisterActivity", errorMessage);
+            else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
+        }, error -> {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
         });
 
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
@@ -213,31 +234,19 @@ public class selectResultView extends AppCompatActivity {
         }
 
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.POST, Url, jsonObject, response -> {
-            Toast.makeText(this, "删除成功！", Toast.LENGTH_SHORT).show();
-            finish();
-        }, error -> {
-
-            String errorMessage = "修改失败：";
-            if (error.networkResponse != null) {
-                try {
-                    // 尝试从错误响应体中解析JSON
-                    String responseBody = new String(error.networkResponse.data, StandardCharsets.UTF_8);
-                    JSONObject errorObject = new JSONObject(responseBody);
-                    // 获取服务器返回的错误消息
-                    errorMessage += errorObject.getString("message");
-                } catch (JSONException e) {
-                    // 如果解析JSON失败或字符编码问题
-                    errorMessage += "无法解析错误消息";
-                }
-            } else {
-                // 如果没有网络响应体，使用VolleyError的消息
-                errorMessage += error.getMessage();
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if (apiResponse.isSuccess()) {
+                Toast.makeText(this, "删除成功！", Toast.LENGTH_SHORT).show();
+                finish();
             }
-
-            Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show();
-            Log.e("RegisterActivity", errorMessage);
-
-        }) {
+            else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
+        }, error -> {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
+        }){
             @Override
             public Map<String, String> getHeaders() {
                 Map<String, String> headers = new HashMap<>();
@@ -245,9 +254,7 @@ public class selectResultView extends AppCompatActivity {
                 return headers;
             }
         };
-
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
-
     }
 
     public void isUpBySelf(String uploadNum) {
@@ -258,32 +265,28 @@ public class selectResultView extends AppCompatActivity {
         //String Url = "http://118.178.138.167:3000/change/updateImageInfo?uploadNum=" + uploadNum;
         String Url = new ConnectionUrl().getUrl()+"/change/updateImageInfo?uploadNum=" + uploadNum;
 
-        StringRequest stringRequest = new StringRequest(Request.Method.GET, Url, response -> {
 
-            try {
-                JSONArray jsonArray = new JSONArray(response);
-                if (jsonArray.length() == 0) {
-                    Toast.makeText(this, "无法修改非自己上传的信息", Toast.LENGTH_SHORT).show();
-                }
-                else {
-                    Toast.makeText(this, "请修改！", Toast.LENGTH_SHORT).show();
-                    nameOld = photoNameShow.getText().toString().trim();
-                    isChange = true;
-                    photoNameShow.setFocusableInTouchMode(true);
-                    sidShow.setFocusableInTouchMode(true);
-                    startShow.setFocusableInTouchMode(true);
-                    endShow.setFocusableInTouchMode(true);
-                    depthShow.setFocusableInTouchMode(true);
-                    typeShow.setFocusableInTouchMode(true);
-
-                }
-            } catch (JSONException e) {
-                throw new RuntimeException(e);
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, Url,null, response -> {
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if (apiResponse.isSuccess()) {
+                Toast.makeText(this, "请修改！", Toast.LENGTH_SHORT).show();
+                nameOld = photoNameShow.getText().toString().trim();
+                isChange = true;
+                photoNameShow.setFocusableInTouchMode(true);
+                sidShow.setFocusableInTouchMode(true);
+                startShow.setFocusableInTouchMode(true);
+                endShow.setFocusableInTouchMode(true);
+                depthShow.setFocusableInTouchMode(true);
+                typeShow.setFocusableInTouchMode(true);
             }
-
+            else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, "无法修改非自己上传的信息", Toast.LENGTH_SHORT).show();
+            }
         }, error -> {
-
-        }) {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
+        }){
             @Override
             public Map<String, String> getHeaders() {
                 Map<String, String> headers = new HashMap<>();
@@ -292,7 +295,38 @@ public class selectResultView extends AppCompatActivity {
             }
         };
 
-        MyApplication.getInstance().getRequestQueue().add(stringRequest);
+//        StringRequest stringRequest = new StringRequest(Request.Method.GET, Url, response -> {
+//            try {
+//                JSONArray jsonArray = new JSONArray(response);
+//                if (jsonArray.length() == 0) {
+//                    Toast.makeText(this, "无法修改非自己上传的信息", Toast.LENGTH_SHORT).show();
+//                }
+//                else {
+//                    Toast.makeText(this, "请修改！", Toast.LENGTH_SHORT).show();
+//                    nameOld = photoNameShow.getText().toString().trim();
+//                    isChange = true;
+//                    photoNameShow.setFocusableInTouchMode(true);
+//                    sidShow.setFocusableInTouchMode(true);
+//                    startShow.setFocusableInTouchMode(true);
+//                    endShow.setFocusableInTouchMode(true);
+//                    depthShow.setFocusableInTouchMode(true);
+//                    typeShow.setFocusableInTouchMode(true);
+//
+//                }
+//            } catch (JSONException e) {
+//                throw new RuntimeException(e);
+//            }
+//        }, error -> {
+//        }) {
+//            @Override
+//            public Map<String, String> getHeaders() {
+//                Map<String, String> headers = new HashMap<>();
+//                headers.put("Authorization", "Bearer " + token);
+//                return headers;
+//            }
+//        };
+
+        MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
 
     }
 }

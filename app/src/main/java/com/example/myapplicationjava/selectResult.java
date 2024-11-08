@@ -10,7 +10,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.volley.Request;
+import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
+import com.example.myapplicationjava.tools.JsonResponseHandler;
 import com.example.myapplicationjava.tools.MyAdapter;
 import com.example.myapplicationjava.tools.MyApplication;
 import com.example.myapplicationjava.tools.ImageInfo;
@@ -107,54 +109,84 @@ public class selectResult extends AppCompatActivity {
 
         Log.e("selectResult", Url);
 
-        StringRequest stringRequest = new StringRequest(Request.Method.GET, Url, response -> {
 
-            // 处理登录成功的响应
-            try {
-
-                JSONArray jsonArray = new JSONArray(response);
-                for (int i = 0; i < jsonArray.length(); i++) {
-                    JSONObject jsonObject1 = jsonArray.getJSONObject(i);
-                    String pictureName = jsonObject1.getString("image_name");
-                    String sName = jsonObject1.getString("stratum_name");
-                    int start = (int) Double.parseDouble(jsonObject1.getString("ima_start"));
-                    int end = (int) Double.parseDouble(jsonObject1.getString("ima_end"));
-                    imageInfoList.add(new ImageInfo(pictureName, sName, start, end));
-                }   //构建搜索结果的info集合
-                myAdapter = new MyAdapter(imageInfoList);
-                recyclerView.setAdapter(myAdapter);
-                recyclerView.setLayoutManager(new LinearLayoutManager(this));
-
-            } catch (JSONException e) {
-                throw new RuntimeException(e);
-            }
-
-        }, error -> {
-
-            String errorMessage = "获取失败：";
-            if (error.networkResponse != null) {
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, Url,null, response -> {
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if (apiResponse.isSuccess()) {
                 try {
-                    // 尝试从错误响应体中解析JSON
-                    String responseBody = new String(error.networkResponse.data, StandardCharsets.UTF_8);
-                    JSONObject errorObject = new JSONObject(responseBody);
-                    // 获取服务器返回的错误消息
-                    errorMessage += errorObject.getString("message");
+                    JSONArray jsonArray = apiResponse.getData().getJSONArray("result");
+                    for (int i = 0; i < jsonArray.length(); i++) {
+                        JSONObject jsonObject1 = jsonArray.getJSONObject(i);
+                        String pictureName = jsonObject1.getString("image_name");
+                        String sName = jsonObject1.getString("stratum_name");
+                        int start = (int) Double.parseDouble(jsonObject1.getString("ima_start"));
+                        int end = (int) Double.parseDouble(jsonObject1.getString("ima_end"));
+                        imageInfoList.add(new ImageInfo(pictureName, sName, start, end));
+                    }
+                    myAdapter = new MyAdapter(imageInfoList);
+                    recyclerView.setAdapter(myAdapter);
+                    recyclerView.setLayoutManager(new LinearLayoutManager(this));
                 } catch (JSONException e) {
-                    // 如果解析JSON失败或字符编码问题
-                    errorMessage += "无法解析错误消息";
+                    e.printStackTrace();
                 }
-            } else {
-                // 如果没有网络响应体，使用VolleyError的消息
-                errorMessage += ": " + error.getMessage();
             }
-
-            Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show();
-            Log.e("selectResult", errorMessage);
-
+            else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
+        }, error -> {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
         });
 
+//        StringRequest stringRequest = new StringRequest(Request.Method.GET, Url, response -> {
+//
+//            // 处理登录成功的响应
+//            try {
+//
+//                JSONArray jsonArray = new JSONArray(response);
+//                for (int i = 0; i < jsonArray.length(); i++) {
+//                    JSONObject jsonObject1 = jsonArray.getJSONObject(i);
+//                    String pictureName = jsonObject1.getString("image_name");
+//                    String sName = jsonObject1.getString("stratum_name");
+//                    int start = (int) Double.parseDouble(jsonObject1.getString("ima_start"));
+//                    int end = (int) Double.parseDouble(jsonObject1.getString("ima_end"));
+//                    imageInfoList.add(new ImageInfo(pictureName, sName, start, end));
+//                }   //构建搜索结果的info集合
+//                myAdapter = new MyAdapter(imageInfoList);
+//                recyclerView.setAdapter(myAdapter);
+//                recyclerView.setLayoutManager(new LinearLayoutManager(this));
+//
+//            } catch (JSONException e) {
+//                throw new RuntimeException(e);
+//            }
+//
+//        }, error -> {
+//
+//            String errorMessage = "获取失败：";
+//            if (error.networkResponse != null) {
+//                try {
+//                    // 尝试从错误响应体中解析JSON
+//                    String responseBody = new String(error.networkResponse.data, StandardCharsets.UTF_8);
+//                    JSONObject errorObject = new JSONObject(responseBody);
+//                    // 获取服务器返回的错误消息
+//                    errorMessage += errorObject.getString("message");
+//                } catch (JSONException e) {
+//                    // 如果解析JSON失败或字符编码问题
+//                    errorMessage += "无法解析错误消息";
+//                }
+//            } else {
+//                // 如果没有网络响应体，使用VolleyError的消息
+//                errorMessage += ": " + error.getMessage();
+//            }
+//
+//            Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show();
+//            Log.e("selectResult", errorMessage);
+//
+//        });
+
         // 将请求添加到请求队列
-        MyApplication.getInstance().getRequestQueue().add(stringRequest);
+        MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
 
     }
 

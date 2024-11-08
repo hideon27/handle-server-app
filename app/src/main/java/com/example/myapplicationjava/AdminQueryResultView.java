@@ -188,40 +188,28 @@ public class AdminQueryResultView extends AppCompatActivity {
         }
 
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.POST, Url, jsonObject, response -> {
-
-            Toast.makeText(this, "修改成功！", Toast.LENGTH_SHORT).show();
-            // 可修改部分
-            accountShow.setFocusable(false);
-            numShow.setFocusable(false);
-            passwordShow.setFocusable(false);
-            nameShow.setFocusable(false);
-            sexShow.setFocusable(false);
-            idShow.setFocusable(false);
-            emailShow.setFocusable(false);
-            telShow.setFocusable(false);
-            etNameShow.setFocusable(false);
-            isChange = false;
-
-        }, error -> {
-            String errorMessage = "修改失败：";
-            if (error.networkResponse != null) {
-                try {
-                    // 尝试从错误响应体中解析JSON
-                    String responseBody = new String(error.networkResponse.data, StandardCharsets.UTF_8);
-                    JSONObject errorObject = new JSONObject(responseBody);
-                    // 获取服务器返回的错误消息
-                    errorMessage += errorObject.getString("message");
-                } catch (JSONException e) {
-                    // 如果解析JSON失败或字符编码问题
-                    errorMessage += "无法解析错误消息";
-                }
-            } else {
-                // 如果没有网络响应体，使用VolleyError的消息
-                errorMessage += error.getMessage();
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if(apiResponse.isSuccess()){
+                Toast.makeText(this, "修改成功！", Toast.LENGTH_SHORT).show();
+                // 可修改部分
+                accountShow.setFocusable(false);
+                numShow.setFocusable(false);
+                passwordShow.setFocusable(false);
+                nameShow.setFocusable(false);
+                sexShow.setFocusable(false);
+                idShow.setFocusable(false);
+                emailShow.setFocusable(false);
+                telShow.setFocusable(false);
+                etNameShow.setFocusable(false);
+                isChange = false;
             }
-
-            Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show();
-            Log.e("RegisterActivity", errorMessage);
+            else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
+        }, error -> {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
         });
 
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
@@ -246,30 +234,18 @@ public class AdminQueryResultView extends AppCompatActivity {
         }
 
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.POST, Url, jsonObject, response -> {
-            Toast.makeText(this, "删除成功！", Toast.LENGTH_SHORT).show();
-            finish();
-        }, error -> {
-
-            String errorMessage = "修改失败：";
-            if (error.networkResponse != null) {
-                try {
-                    // 尝试从错误响应体中解析JSON
-                    String responseBody = new String(error.networkResponse.data, StandardCharsets.UTF_8);
-                    JSONObject errorObject = new JSONObject(responseBody);
-                    // 获取服务器返回的错误消息
-                    errorMessage += errorObject.getString("message");
-                } catch (JSONException e) {
-                    // 如果解析JSON失败或字符编码问题
-                    errorMessage += "无法解析错误消息";
-                }
-            } else {
-                // 如果没有网络响应体，使用VolleyError的消息
-                errorMessage += error.getMessage();
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if(apiResponse.isSuccess()){
+                Toast.makeText(this, "删除成功！", Toast.LENGTH_SHORT).show();
+                finish();
             }
-
-            Toast.makeText(this, errorMessage, Toast.LENGTH_SHORT).show();
-            Log.e("RegisterActivity", errorMessage);
-
+            else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
+        }, error -> {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
         }) {
             @Override
             public Map<String, String> getHeaders() {
@@ -278,7 +254,6 @@ public class AdminQueryResultView extends AppCompatActivity {
                 return headers;
             }
         };
-
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
 
     }

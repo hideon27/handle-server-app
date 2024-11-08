@@ -1,6 +1,7 @@
 package com.example.myapplicationjava.main_ui;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import androidx.fragment.app.Fragment;
@@ -15,7 +16,9 @@ import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.example.myapplicationjava.ConnectionUrl;
+import com.example.myapplicationjava.FunctionSelectActivity;
 import com.example.myapplicationjava.R;
+import com.example.myapplicationjava.tools.JsonResponseHandler;
 import com.example.myapplicationjava.tools.MyApplication;
 
 import android.content.SharedPreferences;
@@ -69,44 +72,33 @@ public class Fragment_profile extends Fragment {
         //获取token
         SharedPreferences sharedPreferences = getActivity().getSharedPreferences("MyApplicationJava", Activity.MODE_PRIVATE);
         String token = sharedPreferences.getString("token", "");
-
+        System.out.println(token);
         //String Url = "http://118.178.138.167:3000/change/deleteImage";
         String Url = new ConnectionUrl().getUrl()+"/userinfo";
 
 
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, Url,null, response -> {
-            try {
+                JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+                if (apiResponse.isSuccess()) {
+                    try {
 
-                tvName.setText(response.getString("u_name"));
-                tvAccount.setText(response.getString("u_account"));
-                tvEmail.setText(response.getString("u_email"));
-                tvTel.setText(response.getString("u_tel"));
-                tvRegDate.setText(response.getString("u_regdate"));
-                Log.e("11", (String) tvName.getText());
-            } catch (JSONException e) {
-                e.printStackTrace();
-            }
-        }, error -> {
-
-            String errorMessage = "失败：";
-            if (error.networkResponse != null) {
-                try {
-                    // 尝试从错误响应体中解析JSON
-                    String responseBody = new String(error.networkResponse.data, StandardCharsets.UTF_8);
-                    JSONObject errorObject = new JSONObject(responseBody);
-                    // 获取服务器返回的错误消息
-                    errorMessage += errorObject.getString("message");
-                } catch (JSONException e) {
-                    // 如果解析JSON失败或字符编码问题
-                    errorMessage += "无法解析错误消息";
+                        tvName.setText(apiResponse.getData().getJSONObject("result").getString("u_name"));
+                        tvAccount.setText(apiResponse.getData().getJSONObject("result").getString("u_account"));
+                        tvEmail.setText(apiResponse.getData().getJSONObject("result").getString("u_email"));
+                        tvTel.setText(apiResponse.getData().getJSONObject("result").getString("u_tel"));
+                        tvRegDate.setText(apiResponse.getData().getJSONObject("result").getString("u_regdate"));
+                    } catch (JSONException e) {
+                        e.printStackTrace();
+                    }
+                } else {
+                    //200的登录失败处理
+                    Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                    Toast.makeText(getActivity(), apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
                 }
-            } else {
-                // 如果没有网络响应体，使用VolleyError的消息
-                errorMessage += error.getMessage();
-            }
-            Log.e("RegisterActivity", errorMessage);
-
-        }) {
+            }, error -> {
+                Log.e("HTTP Error", error.toString());
+                Toast.makeText(getActivity(), error.toString(), Toast.LENGTH_SHORT).show();
+            }) {
             @Override
             public Map<String, String> getHeaders() {
                 Map<String, String> headers = new HashMap<>();
