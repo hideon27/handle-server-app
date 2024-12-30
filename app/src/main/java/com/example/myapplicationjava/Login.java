@@ -1,7 +1,6 @@
 package com.example.myapplicationjava;
 
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
@@ -13,8 +12,12 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
-import com.example.myapplicationjava.tools.JsonResponseHandler;
-import com.example.myapplicationjava.tools.MyApplication;
+import com.example.myapplicationjava.Admin.AdminQueryUsers;
+import com.example.myapplicationjava.Tools.ConnectionUrl;
+import com.example.myapplicationjava.Tools.JsonResponseHandler;
+import com.example.myapplicationjava.Tools.MyApplication;
+import com.example.myapplicationjava.Tools.SharedPreferencesUtils;
+import com.example.myapplicationjava.User.UserFunctionSelect;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -23,10 +26,13 @@ public class Login extends AppCompatActivity {
 
     EditText usernameEditText, passwordEditText;
 
+    private SharedPreferencesUtils sharedPreferencesUtils;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.login);
+        sharedPreferencesUtils = new SharedPreferencesUtils(this);
 
         usernameEditText = findViewById(R.id.user_name);
         passwordEditText = findViewById(R.id.user_password);    //获取账号密码
@@ -38,7 +44,7 @@ public class Login extends AppCompatActivity {
 
         Login.setOnClickListener(v -> loginUser(true));
         register.setOnClickListener(v -> {
-            Intent intent = new Intent(com.example.myapplicationjava.Login.this, register.class);
+            Intent intent = new Intent(com.example.myapplicationjava.Login.this, Register.class);
             startActivity(intent);
         });     //登录和注册按钮监听
         adminLogin.setOnClickListener(v-> loginUser(false));
@@ -82,9 +88,12 @@ public class Login extends AppCompatActivity {
                     } catch (JSONException e) {
                         e.printStackTrace();
                     }
-                    saveTokenTOSharedPreferences(token, currentAccount);
+
+                    sharedPreferencesUtils.putString("token", token);
+                    sharedPreferencesUtils.putString("currentAccount", currentAccount);
+
                     Toast.makeText(this, "登录成功", Toast.LENGTH_SHORT).show();
-                    Intent intent = new Intent(this, FunctionSelectActivity.class);
+                    Intent intent = new Intent(this, UserFunctionSelect.class);
                     startActivity(intent);
                     finish();
                 } else {
@@ -93,22 +102,6 @@ public class Login extends AppCompatActivity {
                     Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
                 }
             }, error -> {
-//                String errorMessage = "登录失败：";
-//                if (error.networkResponse != null) {
-//                    try {
-//                        // 尝试从错误响应体中解析JSON
-//                        String responseBody = new String(error.networkResponse.data, StandardCharsets.UTF_8);
-//                        JSONObject errorObject = new JSONObject(responseBody);
-//                        // 获取服务器返回的错误消息
-//                        errorMessage += errorObject.getString("message");
-//                    } catch (JSONException e) {
-//                        // 如果解析JSON失败或字符编码问题
-//                        errorMessage += "无法解析错误消息";
-//                    }
-//                } else {
-//                    // 如果没有网络响应体，使用VolleyError的消息
-//                    errorMessage += ": " + error.getMessage();
-//                }
                 Log.e("HTTP Error", error.toString());
                 Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
         });}
@@ -124,7 +117,11 @@ public class Login extends AppCompatActivity {
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
-                        saveTokenTOSharedPreferences(token, currentAccount);
+
+
+                        sharedPreferencesUtils.putString("token", token);
+                        sharedPreferencesUtils.putString("currentAccount", currentAccount);
+
                         Toast.makeText(this, "登录成功", Toast.LENGTH_SHORT).show();
                         Intent intent = new Intent(this, AdminQueryUsers.class);
                         startActivity(intent);
@@ -142,13 +139,4 @@ public class Login extends AppCompatActivity {
 
 
     }
-    public void saveTokenTOSharedPreferences(String token, String currentAccount) {
-        SharedPreferences sharedPreferences = getSharedPreferences("MyApplicationJava", MODE_PRIVATE);
-        SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putString("token", token);
-        editor.putString("currentAccount", currentAccount);
-        editor.apply();
-    }
-
-
 }

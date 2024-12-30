@@ -17,7 +17,7 @@
 
 
     <application
-        android:name=".tools.MyApplication"
+        android:name=".Tools.MyApplication"
         android:allowBackup="true"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -33,21 +33,27 @@
         tools:replace="android:appComponentFactory"
         tools:targetApi="31">
         <activity
-            android:name=".selectResultView"
+            android:name=".User.UserQueryCoresView"
             android:exported="false" />
         <activity
-            android:name=".selectResult"
+            android:name=".User.UserQueryCoresResults"
             android:exported="false" />
         <activity
-            android:name=".register"
+            android:name=".Register"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".TakePhoto"
+            android:name=".User.UserTakePhoto"
             android:exported="false" />
         <activity
-            android:name=".FunctionSelectActivity"
+            android:name=".User.UserFunctionSelect"
             android:windowSoftInputMode="adjustPan"
+            android:exported="false" />
+        <activity android:name=".User.UserInsertStratums"
+            android:exported="false" />
+        <activity android:name=".User.UserQueryStratumsResult"
+            android:exported="false" />
+        <activity android:name=".User.UserQueryStratumsView"
             android:exported="false" />
         <activity
             android:name=".Login"
@@ -58,11 +64,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".AdminQueryResultView"
+        <activity android:name=".Admin.AdminQueryUsersView"
             android:exported="false" />
-        <activity android:name=".AdminQueryResult"
+        <activity android:name=".Admin.AdminQueryUsersResults"
             android:exported="false" />
-        <activity android:name=".AdminQueryUsers"
+        <activity android:name=".Admin.AdminQueryUsers"
             android:exported="false" />
 
         <provider

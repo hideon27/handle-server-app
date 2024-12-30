@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_centerHorizontal="true">
+
+
+        <TextView
+            android:id="@+id/selectText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="请输入岩芯查询条件"
+            android:layout_centerHorizontal="true"
+            android:textSize="20sp"
+            android:textColor="@color/black"/>
+
+        <RelativeLayout
+            android:id="@+id/selectBySID"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/selectText"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/SidText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="岩芯名称:"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="20dp"
+                />
+
+
+            <EditText
+                android:id="@+id/SidEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="请输入"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/SidText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/selectByStart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/selectBySID"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/StartText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="段开始"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="20dp"
+                />
+
+            <EditText
+                android:id="@+id/StartEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:padding="15dp"
+                android:textSize="16sp"
+                android:hint="请输入"
+                android:paddingStart="20dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/StartText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:inputType="numberDecimal"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/selectByEnd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/selectByStart"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/EndText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="段结束"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="20dp"
+                />
+
+            <EditText
+                android:id="@+id/EndEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:padding="15dp"
+                android:textSize="16sp"
+                android:hint="请输入"
+                android:paddingStart="20dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/EndText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:inputType="numberDecimal"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/selectByDepth"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/selectByEnd"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/DepthText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="岩芯长度:"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="20dp"
+                />
+
+            <EditText
+                android:id="@+id/DepthEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:padding="15dp"
+                android:textSize="16sp"
+                android:hint="请输入"
+                android:paddingStart="20dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/DepthText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:inputType="numberDecimal"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/selectByType"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/selectByDepth"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/TypeText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="岩芯类型:"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="20dp"
+                />
+
+            <EditText
+                android:id="@+id/TypeEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:padding="15dp"
+                android:textSize="16sp"
+                android:hint="请输入"
+                android:paddingStart="20dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/TypeText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:id="@+id/selectByStratum"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:layout_below="@+id/selectByType"
+            android:layout_centerHorizontal="true">
+
+
+            <TextView
+                android:id="@+id/StratumText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="岩芯类型:"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="20dp"
+                />
+
+            <EditText
+                android:id="@+id/StratumEditText"
+                android:layout_width="195dp"
+                android:padding="15dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="所属岩柱"
+                android:paddingStart="20dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:alpha="0.95"
+                android:focusable="false"
+                tools:ignore="NotSibling,RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+
+                />
+
+            <Button
+                android:id="@+id/CoreSearchStratum"
+                android:text="选择岩柱"
+                android:layout_width="70dp"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:textSize="15sp"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="340dp"
+                android:textColor="@color/white"
+                android:background="@drawable/button_blue"
+                android:layout_toEndOf="@+id/StratumEditText"/>
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/selectByUploaderNum"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/selectByStratum"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/UploaderNumText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="上传者工号:"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="20dp"
+                />
+
+            <EditText
+                android:id="@+id/UploaderNumEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:padding="15dp"
+                android:textSize="16sp"
+                android:hint="请输入"
+                android:paddingStart="20dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/UploaderNumText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+        <Button
+            android:id="@+id/select"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            android:padding="15dp"
+            android:layout_below="@+id/selectByUploaderNum"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="40dp"
+            android:background="@drawable/button_blue"
+            android:textSize="16sp"
+            android:text="查询"
+            android:textColor="@color/white"/>
+
+
+    </RelativeLayout>
+
+</ScrollView>

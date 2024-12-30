@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- 搜索框 -->
+    <EditText
+        android:id="@+id/alertDialogSearchEditText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="搜索"
+        android:inputType="text"
+        android:padding="8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:drawableEnd="@android:drawable/ic_menu_search" />
+
+    <!-- 列表视图 -->
+    <ListView
+        android:id="@+id/alertDialogSearchListView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@android:color/darker_gray"
+        android:dividerHeight="1dp"
+        android:layout_marginTop="8dp" />
+
+</LinearLayout>

@@ -4,9 +4,10 @@
     <string name="title_activity_upload_photo">UploadPhoto</string>
     <string name="title_activity_main2">MainActivity2</string>
     <string name="navigation_home">主页</string>
-    <string name="navigation_file">资料</string>
-    <string name="navigation_profile">个人</string>
-    <!-- TODO: Remove or change this placeholder text -->
+    <string name="navigation_core">岩芯</string>
+    <string name="navigation_stratum">岩柱</string>
+    <string name="navigation_profile">我的</string>
+
     <string name="image_button">拍照识别</string>
 
 

@@ -84,7 +84,6 @@
                 android:layout_marginStart="10dp"
                 android:alpha="0.95"
                 tools:ignore="RtlSymmetry"
-                android:inputType="number"
                 />
 
         </RelativeLayout>
@@ -120,7 +119,6 @@
                 android:layout_marginStart="10dp"
                 android:alpha="0.95"
                 tools:ignore="RtlSymmetry"
-                android:inputType="number"
                 />
 
         </RelativeLayout>
@@ -156,7 +154,6 @@
                 android:layout_marginStart="10dp"
                 android:alpha="0.95"
                 tools:ignore="RtlSymmetry"
-                android:inputType="number"
                 />
 
         </RelativeLayout>

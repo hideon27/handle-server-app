@@ -1,0 +1,486 @@
+package com.example.myapplicationjava.User;
+
+
+import android.Manifest;
+import android.app.Activity;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.util.Log;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.Toast;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+import androidx.core.content.FileProvider;
+
+import com.android.volley.Request;
+import com.android.volley.toolbox.HttpHeaderParser;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.example.myapplicationjava.R;
+import com.example.myapplicationjava.Tools.AlertDialogUtil;
+import com.example.myapplicationjava.Tools.ConnectionUrl;
+import com.example.myapplicationjava.Tools.JsonResponseHandler;
+import com.example.myapplicationjava.Tools.MyApplication;
+import com.example.myapplicationjava.Tools.SharedPreferencesUtils;
+import com.example.myapplicationjava.VelloyTool.VolleyMultipartRequest;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.UnsupportedEncodingException;
+import java.text.SimpleDateFormat;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
+
+
+public class UserTakePhoto extends AppCompatActivity {
+
+    private final int CAMERA_PERMISSION_REQUEST_CODE = 101;
+
+    private int checkedItem = 0; // 岩芯默认选中的item
+    private Uri imageUri;
+    private ImageView image;
+    private String token,currentAccount,picture_default_name;
+    private String stratum_id_array[],stratum_name_array[],stratum_len_array[];//岩柱id、name、len记录
+    private String imageUploadPath ="C:/Users/hideon27/IdeaProjects/handle/src/main/resources/pictures/" ;
+
+    //五个按钮的控件
+    private Button uploadPhotoButton, takePhotoButton, detectPicture, upload, SID_choose,userTakePhotoInsertStratumButton;
+    //所有edittext的控件
+    private EditText photo_name, m_start, m_end, m_depth, m_type, SIDname, stratum_len;
+
+    private SharedPreferencesUtils sharedPreferencesUtils;
+    String SID;
+
+    //拍照的launcher
+    private ActivityResultLauncher<Uri> takePictureLauncher;
+
+    private ActivityResultLauncher<Intent> uploadPictureLauncher;
+
+    private ActivityResultLauncher<String[]> permission_request_launch;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.user_take_photo);
+        sharedPreferencesUtils = new SharedPreferencesUtils(this);
+
+        image = findViewById(R.id.tp_picture);
+        image.setImageURI(getIntent().getData());
+
+        uploadPhotoButton = findViewById(R.id.tp_reload_from_album);
+        takePhotoButton = findViewById(R.id.tp_re_picture);
+        detectPicture = findViewById(R.id.detect);
+        upload = findViewById(R.id.submit_picture);
+        SID_choose = findViewById(R.id.SID_Choose);
+        userTakePhotoInsertStratumButton = findViewById(R.id.userTakePhotoInsertStratumButton);
+        //拿到按钮控件对象
+
+        photo_name = findViewById(R.id.photo_name);
+        m_start = findViewById(R.id.m_start);
+        m_end = findViewById(R.id.m_end);
+        m_depth = findViewById(R.id.m_depth);
+        m_type = findViewById(R.id.m_type);
+        SIDname = findViewById(R.id.SID);
+        stratum_len = findViewById(R.id.stratum_len);
+        //edittext控件对象
+
+        //photo_name 定义规则  获取token
+        token = sharedPreferencesUtils.getString("token", "");
+        currentAccount = sharedPreferencesUtils.getString("currentAccount", "");
+
+        picture_default_name = currentAccount + new SimpleDateFormat("yyyyMMddHHmmss", Locale.getDefault()).format(new Date());
+        photo_name.setText(picture_default_name);
+        //detect核心功能，暂时直接返回
+        detectPicture.setOnClickListener(v -> {
+            // 先改变按钮样式，使其看起来处于不可点击状态（比如改变背景颜色、文字颜色等，这里以改变背景颜色为例）
+            detectPicture.setBackground(ContextCompat.getDrawable(this, R.drawable.button_gray));  // 设置一个表示不可点击的背景颜色，需在colors.xml中定义该颜色资源
+            detectPicture.setTextColor(ContextCompat.getColor(this, R.color.white));  // 可选，改变文字颜色使其看起来更像不可点击状态，同样需定义对应颜色资源
+            detectPicture.setEnabled(false);  // 设置按钮不可点击
+            String uploadImageURL = new ConnectionUrl().getUrl()+"/uploadimage";
+            BitmapDrawable drawable = (BitmapDrawable) image.getDrawable();
+            Bitmap bitmap = drawable.getBitmap();
+            ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream);
+            byte[] imageBytes = byteArrayOutputStream.toByteArray();
+            String photoName = photo_name.getText().toString().trim();
+            VolleyMultipartRequest volleyMultipartRequest = new VolleyMultipartRequest(uploadImageURL, imageBytes, photoName, response -> {
+                try {
+                    String jsonResponse = new String(response.data, HttpHeaderParser.parseCharset(response.headers));
+                    JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(new JSONObject(jsonResponse));
+                    if(apiResponse.isSuccess()){
+                        m_type.setText(apiResponse.getData().getString("class_indict"));
+                    }
+                    else {
+                        Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                        Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                } catch (UnsupportedEncodingException | JSONException e) {
+                    e.printStackTrace();
+                } finally {
+                    // 最终变为原来的样式
+                    restoreDetectPictureButton();
+                }
+            }, error -> {
+                Log.e("HTTP Error", error.toString());
+                Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
+                restoreDetectPictureButton();
+            });
+            MyApplication.getInstance().getRequestQueue().add(volleyMultipartRequest);
+        });
+
+
+
+
+
+        //默认获取岩柱信息
+        getStratumName();
+        SID_choose.setOnClickListener(v -> showRadioButtonSearchDialog(stratum_name_array, stratum_id_array,stratum_len_array,SIDname,stratum_len)); //岩芯选择
+
+
+        //注册回调
+        takePictureLauncher = registerForActivityResult(new ActivityResultContracts.TakePicture(), result -> {
+            if (result) {
+                image.setImageURI(null);
+                image.setImageURI(imageUri);
+            }
+        });
+
+
+        uploadPictureLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result2 -> {
+            if (result2.getResultCode() == Activity.RESULT_OK && result2.getData() != null) {
+                // 图片选择成功，获取图片的Uri
+                Uri selectedImageUri = result2.getData().getData();
+                if (selectedImageUri != null) {
+                    // 将图片Uri设置到ImageView中
+                    image.setImageURI(null);
+                    image.setImageURI(selectedImageUri);
+                }
+            }
+        });
+
+        permission_request_launch = registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(),
+                result -> {
+                    Boolean cameraPermissionGranted = result.get(Manifest.permission.CAMERA);
+                    if (cameraPermissionGranted != null && cameraPermissionGranted) {
+                        // 权限被授予，执行需要权限的操作
+                        takePicture();
+                    } else {
+                        // 权限被拒绝，展示一个Toast或对话框告知用户
+                        Toast.makeText(this, "无法打开摄像机", Toast.LENGTH_SHORT).show();
+                    }
+                });
+
+
+        takePhotoButton.setOnClickListener(v -> checkPermission());
+        uploadPhotoButton.setOnClickListener(v -> uploadPicture());
+
+        upload.setOnClickListener(v -> uploadToInternet());
+
+        userTakePhotoInsertStratumButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, UserInsertStratums.class);
+            startActivity(intent);
+        });
+
+    }
+
+
+    private void restoreDetectPictureButton() {
+        detectPicture.setBackground(ContextCompat.getDrawable(this, R.drawable.button_blue));
+        detectPicture.setTextColor(ContextCompat.getColor(this, R.color.white));
+        detectPicture.setEnabled(true);
+    }
+    //启动相册
+    private void uploadPicture() {
+        // 创建打开图库的Intent
+        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+        // 启动Intent
+        uploadPictureLauncher.launch(intent);
+    }
+
+
+    //启动activityLaunch，拍照
+    private void takePicture() {
+        File imageFile = new File(getExternalFilesDir(null), "output_image.jpg");
+        imageUri = FileProvider.getUriForFile(this, "com.example.myapplicationjava.fileprovider", imageFile);
+        takePictureLauncher.launch(imageUri);
+    }
+    private void checkPermission() {
+        if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            //如果没有权限，申请
+            ActivityCompat.requestPermissions(this, new String[]{android.Manifest.permission.CAMERA},
+                    CAMERA_PERMISSION_REQUEST_CODE);
+                //设置如果获得权限以后的操作
+                permission_request_launch.launch(new String[] {Manifest.permission.CAMERA});
+
+            } else {
+                //如果有权限，打开摄像机
+                takePicture();
+            }
+    }
+
+    //选择岩芯代码
+    private void getStratumName() {
+
+        //String url = "http://118.178.138.167:3000/getStratumName";
+        String url = new ConnectionUrl().getUrl()+"/getStratumName";
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, url, null ,response -> {
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if (apiResponse.isSuccess()) {
+                try {
+                    JSONArray jsonArray = apiResponse.getData().getJSONArray("result");
+//                    String[] StratumNames = new String[jsonArray.length()];
+//                    String[] StratumId = new String[jsonArray.length()];
+//                    String[] StratumLen = new String[jsonArray.length()];
+                    //全局变量存储信息
+                    stratum_name_array = new String[jsonArray.length()];
+                    stratum_id_array = new String[jsonArray.length()];
+                    stratum_len_array = new String[jsonArray.length()];
+
+                    for (int i = 0; i < jsonArray.length(); i++) {
+                        JSONObject jsonObject = jsonArray.getJSONObject(i);
+//                        StratumNames[i] = jsonObject.getString("stratumName");
+//                        StratumId[i] = jsonObject.getString("stratumId");
+//                        StratumLen[i] = jsonObject.getString("stratumLen");
+
+                        stratum_name_array[i] = jsonObject.getString("stratumName");
+                        stratum_id_array[i] = jsonObject.getString("stratumId");
+                        stratum_len_array[i] = jsonObject.getString("stratumLen");
+                    }
+//                    showRadioButtonDialog(StratumNames, StratumId, StratumLen);
+//                    showRadioButtonSearchDialog(StratumNames, StratumId,StratumLen,SIDname,stratum_len);
+
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            }
+            else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
+        }, error -> {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
+        });
+        MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
+    }
+
+
+    private void showRadioButtonSearchDialog(String [] SelectNames, String[] SelectId,String[] SelectId2,EditText editText,EditText editText2) {
+        // 在你的Activity或Fragment中调用
+        AlertDialogUtil.showGenericSearchableSelectionDialog(
+                this,
+                SelectNames,
+                R.layout.alert_dialog_search_select,
+                R.id.alertDialogSearchEditText,
+                R.id.alertDialogSearchListView,
+                selectedName -> {
+                    int position = -1;
+                    for (int i = 0; i < SelectNames.length; i++) {
+                        if (SelectNames[i].equals(selectedName)) {
+                            position = i;
+                            break;
+                        }
+                    }
+                    if (position >= 0 && position < SelectId.length) {
+                        editText.setText(SelectId[position]);
+                        SID = SelectId[position];
+                    }
+                    if (position >= 0 && position < SelectId2.length) {
+                        editText2.setText(SelectId2[position]); // 更新EditText内容
+                    }
+                }
+        );
+    }
+
+
+    private void showRadioButtonDialog(String[] StratumNames, String[] StratumId, String[] StratumLen) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("选择所属岩柱")
+                .setSingleChoiceItems(StratumNames, checkedItem, (dialog, which) -> checkedItem = which)
+                .setPositiveButton("确定", (dialog, which) -> {
+                    if (StratumNames.length > 0) {
+                        SIDname.setText(StratumNames[checkedItem]);
+                        stratum_len.setText(StratumLen[checkedItem]);
+                        SID = StratumId[checkedItem];   //同步获得ID
+                    }
+                })
+                .setNegativeButton("取消", null);
+        AlertDialog dialog = builder.create();
+        dialog.show();
+    }
+    //选择岩芯代码结束  待测试
+
+    private void uploadToInternet() {
+
+        //将edittext转化为String
+        String photoName = photo_name.getText().toString().trim();
+        String MStart = m_start.getText().toString().trim();
+        String MEnd = m_end.getText().toString().trim();
+        String MDepth = m_depth.getText().toString().trim();
+        String mType = m_type.getText().toString().trim();
+        String sid = SIDname.getText().toString().trim();
+        String stratumLen = stratum_len.getText().toString().trim();
+
+        double mStart, mEnd, mDepth;
+
+        if (photoName.isEmpty() || MStart.isEmpty() || MEnd.isEmpty() || MDepth.isEmpty()
+            || mType.isEmpty() || sid.isEmpty()) {
+            Toast.makeText(this, "请填写完整信息", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        try {
+            mStart = Double.parseDouble(MStart);
+            mEnd = Double.parseDouble(MEnd);
+            mDepth = Double.parseDouble(MDepth);
+            // 在这里使用整数值 number
+        } catch (NumberFormatException e) {
+            Toast.makeText(this, "请填写数字", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if(Arrays.stream(stratum_id_array).noneMatch(sid::equals)) {
+            Toast.makeText(this, "岩柱不在数据库内，请先插入", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+
+
+        //数据初始化完成
+        BitmapDrawable drawable = (BitmapDrawable) image.getDrawable();
+        Bitmap bitmap = drawable.getBitmap();
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream);
+        byte[] imageBytes = byteArrayOutputStream.toByteArray();
+
+        //将image转化为可上传的字节数组
+
+        /*String imageID = String.valueOf(photo_name.hashCode());
+        // 创建Random对象
+        Random random = new Random();
+        // 生成100到999之间的随机数
+        int randomNumber = 100 + random.nextInt(900); // 900为上限(不包括900)，所以100+899=999为最大值
+        imageID += randomNumber;        //生成imageID（使用名称的散列+三位随机数拼接出来）*/
+
+        JSONObject jsonObject = new JSONObject();
+        try {
+            jsonObject.put("IMAGE_ID", photoName);
+            jsonObject.put("IMAGE_NAME", photoName);
+            //这里路径无所为null都可 具体路径后端管理
+            jsonObject.put("IMAGE_PATH", imageUploadPath +photoName + ".jpg");
+            jsonObject.put("STRATUM_ID", SID);
+            jsonObject.put("STRATUM_LEN",stratumLen);
+            jsonObject.put("SEG_START", mStart);
+            jsonObject.put("SEG_END", mEnd);
+            jsonObject.put("SEG_LEN", mDepth);
+            jsonObject.put("SEG_TYPE", mType);
+        } catch (JSONException e) {
+            Toast.makeText(this, "json出错", Toast.LENGTH_SHORT).show();
+            return;
+        }   //构建请求body
+
+
+        JsonObjectRequest jsonObjectRequest = getJsonObjectRequest(jsonObject, token, imageBytes, photoName);
+        MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
+        //请求插入数据到数据库
+
+    }
+
+    @NonNull
+    private JsonObjectRequest getJsonObjectRequest(JSONObject jsonObject, String token, final byte[] imageBytes, final String photoName) {
+        String uploadURL = new ConnectionUrl().getUrl()+"/post/upload";
+        return new JsonObjectRequest(Request.Method.POST, uploadURL, jsonObject, response -> {
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if (apiResponse.isSuccess()) {
+                checkStratumIntegrity(isValid -> {
+                    if (isValid != null) {
+                        Intent intent = new Intent(UserTakePhoto.this, UserFunctionSelect.class);
+                        startActivity(intent);
+                        finish(); // 关闭当前页面
+                    } else {
+                        // 处理完整性检查失败的情况
+                        Toast.makeText(UserTakePhoto.this, "完整性检查失败", Toast.LENGTH_SHORT).show();
+                    }
+                });
+
+            } else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
+        }, error -> {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
+        }){
+            @Override
+            public Map<String, String> getHeaders() {
+                Map<String, String> headers = new HashMap<>();
+                headers.put("Authorization", "Bearer " + token);
+                return headers;
+            }
+        };
+    }
+
+    private void checkStratumIntegrity(final OnCheckStratumIntegrityListener listener) {
+        String checkUrl = new ConnectionUrl().getUrl()+"/get/checkStratumIntegrity_trigger?stratumId=" + SID;
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, checkUrl, null ,response -> {
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if (apiResponse.isSuccess()) {
+                String isValid = "";
+                try{
+                    isValid = apiResponse.getData().getJSONObject("result").getString("isValid");
+                    Log.i("isValid", isValid);
+                    Toast.makeText(UserTakePhoto.this, "上传数据库成功，完整性："+isValid, Toast.LENGTH_SHORT).show();
+                    sharedPreferencesUtils.putStringJson("user_operate_inform", photo_name.getText().toString().trim()+"已上传;岩柱" +SIDname.getText().toString().trim()+"完整性:"+isValid);
+
+                    // 确保在检查完成后调用监听器
+                    if (listener != null) {
+                        listener.onCheckComplete(isValid);
+                    }
+                }catch (JSONException e){
+                    Log.i("No Data", "No Data");
+                    if (listener != null) {
+                        listener.onCheckComplete(null);
+                    }
+                }
+            }
+            else {
+                Log.i("Error", "Error message: " + apiResponse.getErrorMessage());
+                if (listener != null) {
+                    listener.onCheckComplete(null);
+                }
+            }
+        }, error -> {
+            Log.e("HTTP Error", error.toString());
+            if (listener != null) {
+                listener.onCheckComplete(null);
+            }
+        });
+        MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
+    }
+
+    //回调接口
+    public interface OnCheckStratumIntegrityListener {
+        void onCheckComplete(String isValid);
+    }
+
+}

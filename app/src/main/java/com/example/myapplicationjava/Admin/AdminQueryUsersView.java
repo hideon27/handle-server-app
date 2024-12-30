@@ -1,0 +1,263 @@
+package com.example.myapplicationjava.Admin;
+
+import android.os.Bundle;
+import android.util.Log;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Toast;
+
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.android.volley.Request;
+import com.android.volley.toolbox.JsonObjectRequest;
+import com.example.myapplicationjava.R;
+import com.example.myapplicationjava.Tools.ConnectionUrl;
+import com.example.myapplicationjava.Tools.JsonResponseHandler;
+import com.example.myapplicationjava.Tools.MyApplication;
+import com.example.myapplicationjava.Tools.SharedPreferencesUtils;
+
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
+public class AdminQueryUsersView extends AppCompatActivity {
+
+    private EditText accountShow, numShow, passwordShow, nameShow, sexShow, idShow, emailShow, telShow,etNameShow;
+    //private ImageView imageView;
+    private boolean isChange = false;
+
+    private String currentAccount = "",oldAccount="";
+    private Button changeInfo, saveInfo, deleteInfo;
+
+    private SharedPreferencesUtils sharedPreferencesUtils;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        sharedPreferencesUtils = new SharedPreferencesUtils(this);
+        EdgeToEdge.enable(this);
+        setContentView(R.layout.admin_queryusers_view);
+
+        String account = Objects.requireNonNull(getIntent().getExtras()).getString("account");  //获取账户名称
+        // 初始化currentAccount
+        currentAccount = sharedPreferencesUtils.getString("currentAccount", "");
+
+        accountShow = findViewById(R.id.accountShow);
+        numShow = findViewById(R.id.numShow);
+        passwordShow = findViewById(R.id.passwordShow);
+        nameShow = findViewById(R.id.nameShow);
+        sexShow = findViewById(R.id.sexShow);
+        idShow = findViewById(R.id.idShow);
+        emailShow = findViewById(R.id.emailShow);
+        telShow = findViewById(R.id.telShow);
+        etNameShow = findViewById(R.id.etNameShow);
+
+        changeInfo = findViewById(R.id.changeUserInfo);
+        saveInfo = findViewById(R.id.saveUserInfo);
+        deleteInfo = findViewById(R.id.deleteUserInfo);
+
+
+        //String Url = "http://118.178.138.167:3000/change/showImageInfo?imageName=" + pictureName;
+        String Url = new ConnectionUrl().getUrl()+"/change/showUserInfo?u_account=" + account;
+
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, Url, null, response -> {
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if (apiResponse.isSuccess()) {
+                try {
+                    JSONObject jsonObject = apiResponse.getData().getJSONArray("result").getJSONObject(0);
+                    String account1 = jsonObject.getString("uAccount");
+                    oldAccount = account1;
+                    String num1 = jsonObject.getString("uNum");
+                    String password1 = jsonObject.getString("uPassword");
+                    String name1 = jsonObject.getString("uName");
+                    String sex1 = jsonObject.getString("uSex");
+                    String id1 = jsonObject.getString("uId");
+                    String email1 = jsonObject.getString("uEmail");
+                    String tel1 = jsonObject.getString("uTel");
+                    String etName1 = jsonObject.getString("uEtName");
+                    accountShow.setText(account1);
+                    numShow.setText(num1);
+                    passwordShow.setText(password1);
+                    nameShow.setText(name1);
+                    sexShow.setText(sex1);
+                    idShow.setText(id1);
+                    emailShow.setText(email1);
+                    telShow.setText(tel1);
+                    etNameShow.setText(etName1); //展示好
+                } catch (JSONException e) {
+                    e.printStackTrace();
+                }
+            } else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
+        }, error -> {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
+        });
+
+//        StringRequest stringRequest = new StringRequest(Request.Method.GET, Url, response -> {
+//
+//            JSONArray jsonArray;
+//            JSONObject jsonObject;
+//
+//            String account1, num1, password1, name1, sex1, id1, email1, tel1, etName1;
+//
+//            try {
+//                jsonArray = new JSONArray(response);
+//                jsonObject = jsonArray.getJSONObject(0);
+//                account1 = jsonObject.getString("u_account");
+//                oldAccount = account1;
+//                num1 = jsonObject.getString("u_num");
+//                password1 = jsonObject.getString("u_password");
+//                name1 = jsonObject.getString("u_name");
+//                sex1 = jsonObject.getString("u_sex");
+//
+//
+//                Log.e("11", sex1);
+//                id1 = jsonObject.getString("u_id");
+//                email1 = jsonObject.getString("u_email");
+//                tel1 = jsonObject.getString("u_tel");
+//                etName1 = jsonObject.getString("u_et_name");
+//
+//                accountShow.setText(account1);
+//                numShow.setText(num1);
+//                passwordShow.setText(password1);
+//                nameShow.setText(name1);
+//                sexShow.setText(sex1);
+//                idShow.setText(id1);
+//                emailShow.setText(email1);
+//                telShow.setText(tel1);
+//                etNameShow.setText(etName1); //展示好
+//
+//            } catch (JSONException e) {
+//                throw new RuntimeException(e);
+//            }
+//
+//        }, error -> {
+//
+//        });
+
+        MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
+        changeInfo.setOnClickListener(v -> changInfoMethod());
+        saveInfo.setOnClickListener(v -> saveInfoMethod());
+        deleteInfo.setOnClickListener(v -> deleteInfoMethod());
+    }
+
+
+
+    public void changInfoMethod() {
+        //用本地的 account记录值去 调用函数
+        isUpBySelf(currentAccount);
+    }
+
+    public void saveInfoMethod() {
+        if (!isChange) return;
+
+        //String Url = "http://118.178.138.167:3000/change/updateSubmit";
+        String Url = new ConnectionUrl().getUrl()+"/change/updateSubmitUser";
+
+        JSONObject jsonObject = new JSONObject();
+        try {
+            jsonObject.put("uOldAccount", oldAccount);
+            jsonObject.put("uAccount", accountShow.getText().toString().trim());
+            jsonObject.put("uNum", numShow.getText().toString().trim());
+            jsonObject.put("uPassword", passwordShow.getText().toString().trim());
+            jsonObject.put("uName", nameShow.getText().toString().trim());
+            jsonObject.put("uSex", sexShow.getText().toString().trim());
+            jsonObject.put("uId", idShow.getText().toString().trim());
+            jsonObject.put("uEmail", emailShow.getText().toString().trim());
+            jsonObject.put("uTel", telShow.getText().toString().trim());
+            jsonObject.put("uEtName", etNameShow.getText().toString().trim());
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.POST, Url, jsonObject, response -> {
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if(apiResponse.isSuccess()){
+                Toast.makeText(this, "修改成功！", Toast.LENGTH_SHORT).show();
+                // 可修改部分
+                accountShow.setFocusable(false);
+                numShow.setFocusable(false);
+                passwordShow.setFocusable(false);
+                nameShow.setFocusable(false);
+                sexShow.setFocusable(false);
+                idShow.setFocusable(false);
+                emailShow.setFocusable(false);
+                telShow.setFocusable(false);
+                etNameShow.setFocusable(false);
+                isChange = false;
+            }
+            else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
+        }, error -> {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
+        });
+
+        MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
+    }
+
+    public void deleteInfoMethod() {
+
+        if (isChange) return;
+
+        String token = sharedPreferencesUtils.getString("token","");
+        String Url = new ConnectionUrl().getUrl()+"/change/deleteUser";
+
+        JSONObject jsonObject = new JSONObject();
+        try {
+            jsonObject.put("u_account", accountShow.getText().toString().trim());
+            jsonObject.put("currentAccount", currentAccount);
+        } catch (JSONException e) {
+            throw new RuntimeException(e);
+        }
+
+        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.POST, Url, jsonObject, response -> {
+            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
+            if(apiResponse.isSuccess()){
+                Toast.makeText(this, "删除成功！", Toast.LENGTH_SHORT).show();
+                finish();
+            }
+            else {
+                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+            }
+        }, error -> {
+            Log.e("HTTP Error", error.toString());
+            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
+        }) {
+            @Override
+            public Map<String, String> getHeaders() {
+                Map<String, String> headers = new HashMap<>();
+                headers.put("Authorization", "Bearer " + token);
+                return headers;
+            }
+        };
+        MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
+
+    }
+
+    public void isUpBySelf(String account){
+        Toast.makeText(this, "请修改！ 管理员:"+account, Toast.LENGTH_SHORT).show();
+        isChange = true;
+        accountShow.setFocusableInTouchMode(true);
+        numShow.setFocusableInTouchMode(true);
+        passwordShow.setFocusableInTouchMode(true);
+        nameShow.setFocusableInTouchMode(true);
+        sexShow.setFocusableInTouchMode(true);
+        idShow.setFocusableInTouchMode(true);
+        emailShow.setFocusableInTouchMode(true);
+        telShow.setFocusableInTouchMode(true);
+        etNameShow.setFocusableInTouchMode(true);
+    }
+
+}

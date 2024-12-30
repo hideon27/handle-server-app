@@ -3,17 +3,21 @@
 
     <item
         android:id="@+id/navigation_home"
-        android:icon="@drawable/icon_home"
+        android:icon="@drawable/vector_home"
         android:title="@string/navigation_home" />
 
     <item
-        android:id="@+id/navigation_file"
-        android:icon="@drawable/icon_file"
-        android:title="@string/navigation_file" />
+        android:id="@+id/navigation_core"
+        android:icon="@drawable/vector_search"
+        android:title="@string/navigation_core" />
 
     <item
+        android:id="@+id/navigation_stratum"
+        android:icon="@drawable/vector_search"
+        android:title="@string/navigation_stratum" />
+    <item
         android:id="@+id/navigation_profile"
-        android:icon="@drawable/icon_person"
+        android:icon="@drawable/vector_user"
         android:title="@string/navigation_profile" />
 
 </menu>

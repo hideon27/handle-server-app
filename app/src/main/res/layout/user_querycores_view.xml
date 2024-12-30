@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_height="match_parent"
+    android:layout_width="match_parent"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/picture_show"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:adjustViewBounds="true"
+            android:maxWidth="300dp"
+            android:maxHeight="250dp"
+            android:layout_gravity="center"
+            android:src="@drawable/sky2"/>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="30dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="图片名称："
+                android:layout_gravity="center_vertical"
+                android:textSize="16sp"/>
+
+            <EditText
+                android:id="@+id/photoNameShow"
+                android:layout_width="250dp"
+                android:layout_height="50dp"
+                android:layout_gravity="center_vertical"
+                android:alpha="0.95"
+                android:autofillHints=""
+                android:background="@drawable/edit_text_bg"
+                android:hint="图片名称"
+                android:maxLines="1"
+                android:paddingStart="20dp"
+                android:focusable="false"
+                android:textSize="16sp"
+                tools:ignore="NotSibling,RtlSymmetry" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="所属岩柱："
+                android:layout_gravity="center_vertical"
+                android:textSize="16sp"/>
+
+            <EditText
+                android:id="@+id/sidShow"
+                android:layout_width="250dp"
+                android:layout_height="50dp"
+                android:layout_gravity="center_vertical"
+                android:alpha="0.95"
+                android:autofillHints=""
+                android:background="@drawable/edit_text_bg"
+                android:hint="岩柱id"
+                android:focusable="false"
+                android:maxLines="1"
+                android:paddingStart="20dp"
+                android:textSize="16sp"
+                tools:ignore="NotSibling,RtlSymmetry" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="段开始："
+                android:layout_gravity="center_vertical"
+                android:textSize="16sp"/>
+
+            <EditText
+                android:id="@+id/startShow"
+                android:layout_width="250dp"
+                android:layout_height="50dp"
+                android:layout_gravity="center_vertical"
+                android:alpha="0.95"
+                android:autofillHints=""
+                android:background="@drawable/edit_text_bg"
+                android:hint="段开始"
+                android:focusable="false"
+                android:maxLines="1"
+                android:paddingStart="20dp"
+                android:textSize="16sp"
+                tools:ignore="NotSibling,RtlSymmetry" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="段结束："
+                android:layout_gravity="center_vertical"
+                android:textSize="16sp"/>
+
+            <EditText
+                android:id="@+id/endShow"
+                android:layout_width="250dp"
+                android:layout_height="50dp"
+                android:layout_gravity="center_vertical"
+                android:alpha="0.95"
+                android:autofillHints=""
+                android:background="@drawable/edit_text_bg"
+                android:hint="段结束"
+                android:focusable="false"
+                android:maxLines="1"
+                android:paddingStart="20dp"
+                android:textSize="16sp"
+                tools:ignore="NotSibling,RtlSymmetry" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="深度："
+                android:layout_gravity="center_vertical"
+                android:textSize="16sp"/>
+
+            <EditText
+                android:id="@+id/depthShow"
+                android:layout_width="250dp"
+                android:layout_height="50dp"
+                android:layout_gravity="center_vertical"
+                android:alpha="0.95"
+                android:autofillHints=""
+                android:background="@drawable/edit_text_bg"
+                android:hint="深度"
+                android:focusable="false"
+                android:maxLines="1"
+                android:paddingStart="20dp"
+                android:textSize="16sp"
+                tools:ignore="NotSibling,RtlSymmetry" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="岩芯类型："
+                android:layout_gravity="center_vertical"
+                android:textSize="16sp"/>
+
+            <EditText
+                android:id="@+id/typeShow"
+                android:layout_width="250dp"
+                android:layout_height="50dp"
+                android:layout_gravity="center_vertical"
+                android:alpha="0.95"
+                android:autofillHints=""
+                android:background="@drawable/edit_text_bg"
+                android:hint="岩芯类型"
+                android:focusable="false"
+                android:maxLines="1"
+                android:paddingStart="20dp"
+                android:textSize="16sp"
+                tools:ignore="NotSibling,RtlSymmetry" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="上传时间："
+                android:layout_gravity="center_vertical"
+                android:textSize="16sp"/>
+
+            <EditText
+                android:id="@+id/timeShow"
+                android:layout_width="250dp"
+                android:layout_height="50dp"
+                android:layout_gravity="center_vertical"
+                android:alpha="0.95"
+                android:autofillHints=""
+                android:background="@drawable/edit_text_bg"
+                android:hint="上传时间"
+                android:focusable="false"
+                android:maxLines="1"
+                android:paddingStart="20dp"
+                android:textSize="16sp"
+                tools:ignore="NotSibling,RtlSymmetry" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="采集者："
+                android:layout_gravity="center_vertical"
+                android:textSize="16sp"/>
+
+            <EditText
+                android:id="@+id/uploaderShow"
+                android:layout_width="250dp"
+                android:layout_height="50dp"
+                android:layout_gravity="center_vertical"
+                android:alpha="0.95"
+                android:autofillHints=""
+                android:background="@drawable/edit_text_bg"
+                android:hint="采集者ID"
+                android:focusable="false"
+                android:maxLines="1"
+                android:paddingStart="20dp"
+                android:textSize="16sp"
+                tools:ignore="NotSibling,RtlSymmetry" />
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="20dp"
+            android:layout_gravity="center_horizontal">
+
+            <Button
+                android:id="@+id/changeInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="修改信息"
+                android:textColor="@color/white"
+                android:background="@drawable/button_blue"/>
+
+            <Button
+                android:id="@+id/saveInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="50dp"
+                android:background="@drawable/button_blue"
+                android:text="保存修改"
+                android:textColor="@color/white"/>
+
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/deleteInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/button_blue"
+            android:text="删除信息"
+            android:layout_marginBottom="40dp"
+            android:textColor="@color/white"/>
+
+    </LinearLayout>
+
+</ScrollView>
+

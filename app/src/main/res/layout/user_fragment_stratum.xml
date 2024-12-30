@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_centerHorizontal="true">
+
+        <TextView
+            android:id="@+id/selectText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="请输入岩柱查询条件"
+            android:layout_centerHorizontal="true"
+            android:textSize="20sp"
+            android:textColor="@color/black"/>
+
+        <RelativeLayout
+            android:id="@+id/stratumSearchById"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/selectText"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/stratumSearchIdText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="编号:"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
+            <EditText
+                android:id="@+id/stratumSearchIdEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="请输入"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumSearchIdText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/stratumSearchByName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/stratumSearchById"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/stratumSearchNameText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="名称:"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
+            <EditText
+                android:id="@+id/stratumSearchNameEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="请输入"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumSearchNameText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/stratumSearchByLen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/stratumSearchByName"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/stratumSearchLenText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="长度:"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
+            <EditText
+                android:id="@+id/stratumSearchLenEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="请输入"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumSearchLenText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/stratumSearchByAdd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/stratumSearchByLen"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/stratumSearchAddText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="勘探地址:"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
+            <EditText
+                android:id="@+id/stratumSearchAddEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="请输入"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumSearchAddText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:id="@+id/stratumSearchByPro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/stratumSearchByAdd"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/stratumSearchProText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="所属项目:"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
+            <EditText
+                android:id="@+id/stratumSearchProEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="请输入"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumSearchProText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:id="@+id/stratumSearchByIntegrity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/stratumSearchByPro"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/stratumSearchIntegrityText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="岩柱完整性:"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
+            <EditText
+                android:id="@+id/stratumSearchIntegrityEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="请输入"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumSearchIntegrityText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+
+
+        <Button
+            android:id="@+id/stratumSearchSearch"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            android:padding="15dp"
+            android:layout_below="@+id/stratumSearchByIntegrity"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="40dp"
+            android:background="@drawable/button_blue"
+            android:textSize="16sp"
+            android:text="查询"
+            android:textColor="@color/white"/>
+
+
+    </RelativeLayout>
+
+</ScrollView>

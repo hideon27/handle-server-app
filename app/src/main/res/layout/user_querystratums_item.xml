@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/selectItem"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="10dp"
+    >
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="275dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/edit_text_bg"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        >
+
+        <TextView
+            android:id="@+id/itemStratumId"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="岩柱编号："
+            android:layout_marginStart="50dp"
+            android:layout_marginTop="10dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/itemStratumIdContent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="编号"
+            android:layout_marginStart="10dp"
+            app:layout_constraintTop_toTopOf="@+id/itemStratumId"
+            app:layout_constraintStart_toEndOf="@+id/itemStratumId" />
+
+        <TextView
+            android:id="@+id/itemStratumName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="岩柱名："
+            android:layout_marginStart="50dp"
+            app:layout_constraintTop_toBottomOf="@+id/itemStratumId"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/itemStratumNameContent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="岩柱名称"
+            android:layout_marginStart="10dp"
+            app:layout_constraintTop_toTopOf="@+id/itemStratumName"
+            app:layout_constraintStart_toEndOf="@+id/itemStratumName" />
+
+        <TextView
+            android:id="@+id/itemStratumPro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="所属项目"
+            android:layout_marginStart="50dp"
+            app:layout_constraintTop_toBottomOf="@+id/itemStratumName"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <TextView
+            android:id="@+id/itemStratumProContent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="项目名称"
+            android:layout_marginStart="10dp"
+            app:layout_constraintTop_toTopOf="@+id/itemStratumPro"
+            app:layout_constraintStart_toEndOf="@+id/itemStratumPro" />
+
+        <TextView
+            android:id="@+id/itemStratumIntegrity"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="完整性"
+            android:layout_marginStart="50dp"
+            android:layout_marginBottom="10dp"
+            app:layout_constraintTop_toBottomOf="@+id/itemStratumPro"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            />
+
+        <TextView
+            android:id="@+id/itemStratumIntegrityContent"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="完整"
+            android:layout_marginStart="10dp"
+            app:layout_constraintTop_toTopOf="@+id/itemStratumIntegrity"
+            app:layout_constraintStart_toEndOf="@+id/itemStratumIntegrity"
+
+            />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

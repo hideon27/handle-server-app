@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_centerHorizontal="true">
+
+
+        <TextView
+            android:id="@+id/selectText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="新增岩柱信息"
+            android:layout_centerHorizontal="true"
+            android:textSize="20sp"
+            android:textColor="@color/black"/>
+
+        <RelativeLayout
+            android:id="@+id/stratumInsertById"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/selectText"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/stratumInsertIdText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="岩柱id："
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
+            <EditText
+                android:id="@+id/stratumIdInsertShow"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="岩柱id"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumInsertIdText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/stratumInsertByName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/stratumInsertById"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/stratumInsertNameText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="岩柱名："
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
+            <EditText
+                android:id="@+id/stratumNameInsertShow"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="岩柱名"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumInsertNameText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:id="@+id/stratumInsertByLen"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/stratumInsertByName"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/stratumInsertLenText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="岩柱长度："
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
+            <EditText
+                android:id="@+id/stratumLenInsertShow"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="岩柱长度"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumInsertLenText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:id="@+id/stratumInsertByAdd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/stratumInsertByLen"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/stratumInsertAddText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="岩柱地址："
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
+            <EditText
+                android:id="@+id/stratumAddInsertShow"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="岩柱地址"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumInsertAddText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/stratumInsertByPro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/stratumInsertByAdd"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/stratumInsertProText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="所属项目："
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
+            <EditText
+                android:id="@+id/stratumProInsertShow"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="所属项目"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumInsertProText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/stratumInsertByIntegrity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/stratumInsertByPro"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+
+            <TextView
+                android:id="@+id/stratumSearchIntegrityText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="完整性："
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
+
+            <EditText
+                android:id="@+id/stratumIntegrityInsertShow"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="完整性(无需填写)"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumSearchIntegrityText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                android:focusable="false"
+                />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/stratumInsertByTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/stratumInsertByIntegrity"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/stratumInsertTimeText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="创建时间："
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
+            <EditText
+                android:id="@+id/stratumSearchIntegrityEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="创建时间(无需填写)"
+                android:focusable="false"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumInsertTimeText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+
+
+        <Button
+            android:id="@+id/insertStratumInfo"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            android:padding="15dp"
+            android:layout_below="@+id/stratumInsertByTime"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="40dp"
+            android:background="@drawable/button_blue"
+            android:textSize="16sp"
+            android:text="添加岩柱信息"
+            android:textColor="@color/white"/>
+
+
+    </RelativeLayout>
+
+
+
+
+
+
+</ScrollView>
+
