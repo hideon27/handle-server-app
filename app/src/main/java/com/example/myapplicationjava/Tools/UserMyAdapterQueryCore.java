@@ -49,6 +49,7 @@ public class UserMyAdapterQueryCore extends RecyclerView.Adapter<UserMyAdapterQu
 
         holder.itemView.setOnClickListener( v -> {
             Intent intent = new Intent(context, UserQueryCoresView.class);
+            intent.putExtra("imageId", mData.get(position).getImageId());
             intent.putExtra("pictureName", mData.get(position).getPictureName());
             context.startActivity(intent);
 

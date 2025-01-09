@@ -12,14 +12,16 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.myapplicationjava.R;
-import com.example.myapplicationjava.Tools.ConnectionUrl;
-import com.example.myapplicationjava.Tools.JsonResponseHandler;
+import com.example.myapplicationjava.Tools.Function.ConnectionUrl;
+import com.example.myapplicationjava.Tools.Function.JsonResponseHandler;
 import com.example.myapplicationjava.Tools.MyApplication;
-import com.example.myapplicationjava.Tools.SharedPreferencesUtils;
+import com.example.myapplicationjava.Tools.Function.SharedPreferencesUtils;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
@@ -30,7 +32,7 @@ public class UserQueryStratumsView extends AppCompatActivity {
     //private ImageView imageView;
     private boolean isChange = false;
 
-    private String currentAccount,oldStratumId;
+    private String currentAccount;
 
     private Button changeInfo, saveInfo, deleteInfo;
 
@@ -43,8 +45,6 @@ public class UserQueryStratumsView extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.user_querystratums_view);
         String stratumId = Objects.requireNonNull(getIntent().getExtras()).getString("stratumId");
-        oldStratumId = stratumId;
-        // 初始化currentAccount
         currentAccount = sharedPreferencesUtils.getString("currentAccount", "");
 
 
@@ -75,7 +75,16 @@ public class UserQueryStratumsView extends AppCompatActivity {
                     StratumAddShow.setText(jsonObject.getString("stratumAdd"));
                     StratumProShow.setText(jsonObject.getString("stratumPro"));
                     StratumIntegrityShow.setText(jsonObject.getString("integrity"));
-                    StratumCreateTimeShow.setText(jsonObject.getString("createTime"));
+                    try {
+                        SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
+                        Date date = inputFormat.parse(jsonObject.getString("createTime"));
+                        SimpleDateFormat outputFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                        String formattedDateTime = outputFormat.format(date);
+                        StratumCreateTimeShow.setText(formattedDateTime);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+//                    StratumCreateTimeShow.setText(jsonObject.getString("createTime"));
                 } catch (JSONException e) {
                     e.printStackTrace();
                 }
@@ -109,7 +118,6 @@ public class UserQueryStratumsView extends AppCompatActivity {
 
         JSONObject jsonObject = new JSONObject();
         try {
-            jsonObject.put("oldStratumId", oldStratumId);
             jsonObject.put("stratumId", StratumIdShow.getText().toString().trim());
             jsonObject.put("stratumName", StratumNameShow.getText().toString().trim());
             jsonObject.put("stratumLen", StratumLenShow.getText().toString().trim());
@@ -124,7 +132,7 @@ public class UserQueryStratumsView extends AppCompatActivity {
             if(apiResponse.isSuccess()){
                 Toast.makeText(this, "修改成功！", Toast.LENGTH_SHORT).show();
                 // 可修改部分
-                StratumIdShow.setFocusable(false);
+//                StratumIdShow.setFocusable(false);
                 StratumNameShow.setFocusable(false);
                 StratumLenShow.setFocusable(false);
                 StratumAddShow.setFocusable(false);
@@ -182,12 +190,10 @@ public class UserQueryStratumsView extends AppCompatActivity {
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
 
     }
-
     public void isUpBySelf(){
         Toast.makeText(this, "请修改！ 用户:"+ currentAccount, Toast.LENGTH_SHORT).show();
-        oldStratumId = StratumIdShow.getText().toString().trim();
         isChange = true;
-        StratumIdShow.setFocusableInTouchMode(true);
+//        StratumIdShow.setFocusableInTouchMode(true);
         StratumNameShow.setFocusableInTouchMode(true);
         StratumLenShow.setFocusableInTouchMode(true);
         StratumAddShow.setFocusableInTouchMode(true);
@@ -195,35 +201,4 @@ public class UserQueryStratumsView extends AppCompatActivity {
         StratumIntegrityShow.setFocusableInTouchMode(true);
 
     }
-
-
-//    public void insertInfoMethod(){
-//
-//        String Url = new ConnectionUrl().getUrl()+"/post/insertStratum";
-//        JSONObject jsonObject = new JSONObject();
-//        try {
-//            jsonObject.put("stratumId", StratumIdShow.getText().toString().trim());
-//            jsonObject.put("stratumName", StratumNameShow.getText().toString().trim());
-//            jsonObject.put("stratumLen", StratumLenShow.getText().toString().trim());
-//            jsonObject.put("stratumAdd", StratumAddShow.getText().toString().trim());
-//            jsonObject.put("stratumPro", StratumProShow.getText().toString().trim());
-//        } catch (JSONException e) {
-//            throw new RuntimeException(e);
-//        }
-//        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.POST, Url, jsonObject, response -> {
-//            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
-//            if(apiResponse.isSuccess()){
-//                Toast.makeText(this, "插入成功！", Toast.LENGTH_SHORT).show();
-//            }
-//            else {
-//                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
-//                Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
-//            }
-//        }, error -> {
-//            Log.e("HTTP Error", error.toString());
-//            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
-//        });
-//        MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
-//    }
-
 }

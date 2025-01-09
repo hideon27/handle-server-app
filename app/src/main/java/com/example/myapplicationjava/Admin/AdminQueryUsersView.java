@@ -12,10 +12,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.myapplicationjava.R;
-import com.example.myapplicationjava.Tools.ConnectionUrl;
-import com.example.myapplicationjava.Tools.JsonResponseHandler;
+import com.example.myapplicationjava.Tools.Function.ConnectionUrl;
+import com.example.myapplicationjava.Tools.Function.JsonResponseHandler;
 import com.example.myapplicationjava.Tools.MyApplication;
-import com.example.myapplicationjava.Tools.SharedPreferencesUtils;
+import com.example.myapplicationjava.Tools.Function.SharedPreferencesUtils;
 
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -30,7 +30,7 @@ public class AdminQueryUsersView extends AppCompatActivity {
     //private ImageView imageView;
     private boolean isChange = false;
 
-    private String currentAccount = "",oldAccount="";
+    private String currentAccount = "",account_id="";
     private Button changeInfo, saveInfo, deleteInfo;
 
     private SharedPreferencesUtils sharedPreferencesUtils;
@@ -71,7 +71,8 @@ public class AdminQueryUsersView extends AppCompatActivity {
                 try {
                     JSONObject jsonObject = apiResponse.getData().getJSONArray("result").getJSONObject(0);
                     String account1 = jsonObject.getString("uAccount");
-                    oldAccount = account1;
+//                    oldAccount = account1;
+                    account_id = jsonObject.getString("id");
                     String num1 = jsonObject.getString("uNum");
                     String password1 = jsonObject.getString("uPassword");
                     String name1 = jsonObject.getString("uName");
@@ -101,55 +102,11 @@ public class AdminQueryUsersView extends AppCompatActivity {
             Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
         });
 
-//        StringRequest stringRequest = new StringRequest(Request.Method.GET, Url, response -> {
-//
-//            JSONArray jsonArray;
-//            JSONObject jsonObject;
-//
-//            String account1, num1, password1, name1, sex1, id1, email1, tel1, etName1;
-//
-//            try {
-//                jsonArray = new JSONArray(response);
-//                jsonObject = jsonArray.getJSONObject(0);
-//                account1 = jsonObject.getString("u_account");
-//                oldAccount = account1;
-//                num1 = jsonObject.getString("u_num");
-//                password1 = jsonObject.getString("u_password");
-//                name1 = jsonObject.getString("u_name");
-//                sex1 = jsonObject.getString("u_sex");
-//
-//
-//                Log.e("11", sex1);
-//                id1 = jsonObject.getString("u_id");
-//                email1 = jsonObject.getString("u_email");
-//                tel1 = jsonObject.getString("u_tel");
-//                etName1 = jsonObject.getString("u_et_name");
-//
-//                accountShow.setText(account1);
-//                numShow.setText(num1);
-//                passwordShow.setText(password1);
-//                nameShow.setText(name1);
-//                sexShow.setText(sex1);
-//                idShow.setText(id1);
-//                emailShow.setText(email1);
-//                telShow.setText(tel1);
-//                etNameShow.setText(etName1); //展示好
-//
-//            } catch (JSONException e) {
-//                throw new RuntimeException(e);
-//            }
-//
-//        }, error -> {
-//
-//        });
-
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
         changeInfo.setOnClickListener(v -> changInfoMethod());
         saveInfo.setOnClickListener(v -> saveInfoMethod());
         deleteInfo.setOnClickListener(v -> deleteInfoMethod());
     }
-
-
 
     public void changInfoMethod() {
         //用本地的 account记录值去 调用函数
@@ -159,12 +116,11 @@ public class AdminQueryUsersView extends AppCompatActivity {
     public void saveInfoMethod() {
         if (!isChange) return;
 
-        //String Url = "http://118.178.138.167:3000/change/updateSubmit";
         String Url = new ConnectionUrl().getUrl()+"/change/updateSubmitUser";
 
         JSONObject jsonObject = new JSONObject();
         try {
-            jsonObject.put("uOldAccount", oldAccount);
+            jsonObject.put("id", account_id);
             jsonObject.put("uAccount", accountShow.getText().toString().trim());
             jsonObject.put("uNum", numShow.getText().toString().trim());
             jsonObject.put("uPassword", passwordShow.getText().toString().trim());

@@ -1,301 +1,330 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_height="match_parent"
+<ScrollView xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    xmlns:tools="http://schemas.android.com/tools">
+    android:layout_height="wrap_content"
+    xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <LinearLayout
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_marginTop="10dp"
+        android:layout_centerHorizontal="true">
 
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/StratumQueryById"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="30dp">
+            android:layout_marginTop="60dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/StratumQueryByIdText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="岩柱id："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
 
             <EditText
                 android:id="@+id/stratumIdShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="岩柱id"
-                android:maxLines="1"
-                android:paddingStart="20dp"
-                android:focusable="false"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="岩柱id"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/StratumQueryByIdText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:focusable="false"
+                android:layout_marginStart="140dp"
+                />
+        </RelativeLayout>
 
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/stratumQueryByName"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_below="@+id/StratumQueryById"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/stratumQueryByNameText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="岩柱名："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
 
             <EditText
                 android:id="@+id/stratumNameShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="岩柱名"
-                android:focusable="false"
-                android:maxLines="1"
-                android:paddingStart="20dp"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="岩柱名"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumQueryByNameText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:focusable="false"
+                android:layout_marginStart="140dp"
+                />
 
-        </LinearLayout>
+        </RelativeLayout>
 
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/stratumQueryByLen"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_below="@+id/stratumQueryByName"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/stratumQueryByLenText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="岩柱长度："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
 
             <EditText
                 android:id="@+id/stratumLenShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="岩柱长度"
-                android:focusable="false"
-                android:maxLines="1"
-                android:paddingStart="20dp"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="岩柱长度"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumQueryByLenText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:focusable="false"
+                android:layout_marginStart="140dp"
+                />
+        </RelativeLayout>
 
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/stratumQueryByAdd"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_below="@+id/stratumQueryByLen"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/stratumQueryByAddText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="岩柱地址："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
 
             <EditText
                 android:id="@+id/stratumAddShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="岩柱地址"
-                android:focusable="false"
-                android:maxLines="1"
-                android:paddingStart="20dp"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="岩柱地址"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumQueryByAddText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:focusable="false"
+                android:layout_marginStart="140dp"
+                />
+        </RelativeLayout>
 
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/stratumQueryByPro"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_below="@+id/stratumQueryByAdd"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/stratumQueryByProText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="所属项目："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
 
             <EditText
                 android:id="@+id/stratumProShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="所属项目"
-                android:focusable="false"
-                android:maxLines="1"
-                android:paddingStart="20dp"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="所属项目"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumQueryByProText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:focusable="false"
+                android:layout_marginStart="140dp"
+                />
+        </RelativeLayout>
 
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/stratumQueryByIntegrity"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_below="@+id/stratumQueryByPro"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/stratumQueryByIntegrityText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="完整性："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
 
             <EditText
                 android:id="@+id/stratumIntegrityShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="完整性"
-                android:focusable="false"
-                android:maxLines="1"
-                android:paddingStart="20dp"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="完整性"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumQueryByIntegrityText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:focusable="false"
+                android:layout_marginStart="140dp"
+                />
+        </RelativeLayout>
 
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/stratumQueryByCreateTime"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_below="@+id/stratumQueryByIntegrity"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/stratumQueryByCreateTimeText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="创建时间："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
 
             <EditText
                 android:id="@+id/stratumCreateTimeShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="创建时间"
-                android:focusable="false"
-                android:maxLines="1"
-                android:paddingStart="20dp"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="创建时间"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/stratumQueryByCreateTimeText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:focusable="false"
+                android:layout_marginStart="140dp"
+                />
 
-        </LinearLayout>
+        </RelativeLayout>
 
+        <!-- 添加一条水平的对准线 -->
+        <View
+            android:id="@+id/horizontal_guideline"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?android:attr/listDivider"
+            android:visibility="invisible"
+            android:layout_centerVertical="true"/>
 
+        <!-- 添加一条垂直的对准线 -->
+        <View
+            android:id="@+id/vertical_guideline"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="?android:attr/listDivider"
+            android:visibility="invisible"
+            android:layout_centerHorizontal="true"/>
 
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <Button
+            android:id="@+id/changeStratumInfo"
+            android:layout_below="@id/horizontal_guideline"
+            android:layout_marginTop="580dp"
+            android:layout_toLeftOf="@+id/vertical_guideline"
+            android:layout_marginEnd="30dp"
+            android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="30dp"
-            android:layout_marginBottom="20dp"
-            android:layout_gravity="center_horizontal">
-
-            <Button
-                android:id="@+id/changeStratumInfo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="修改信息"
-                android:textColor="@color/white"
-                android:background="@drawable/button_blue"/>
-
-            <Button
-                android:id="@+id/saveStratumInfo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="50dp"
-                android:background="@drawable/button_blue"
-                android:text="保存修改"
-                android:textColor="@color/white"/>
+            android:text="修改信息"
+            android:textColor="@color/white"
+            android:background="@drawable/button_blue"/>
 
 
-        </LinearLayout>
-
-<!--        <LinearLayout-->
-<!--            android:layout_width="wrap_content"-->
-<!--            android:layout_height="wrap_content"-->
-<!--            android:orientation="horizontal"-->
-<!--            android:layout_marginTop="0dp"-->
-<!--            android:layout_marginBottom="20dp"-->
-<!--            android:layout_gravity="center_horizontal">-->
-
-<!--            <Button-->
-<!--                android:id="@+id/insertStratumInfo"-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:text="插入信息"-->
-<!--                android:textColor="@color/white"-->
-<!--                android:background="@drawable/button_blue"/>-->
-
-<!--            <Button-->
-<!--                android:id="@+id/deleteStratumInfo"-->
-<!--                android:layout_width="wrap_content"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:layout_marginStart="50dp"-->
-<!--                android:background="@drawable/button_blue"-->
-<!--                android:text="删除信息"-->
-<!--                android:textColor="@color/white"/>-->
-
-
-<!--        </LinearLayout>-->
+        <Button
+            android:id="@+id/saveStratumInfo"
+            android:layout_below="@id/horizontal_guideline"
+            android:layout_marginTop="580dp"
+            android:layout_toRightOf="@+id/vertical_guideline"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="30dp"
+            android:background="@drawable/button_blue"
+            android:text="保存修改"
+            android:textColor="@color/white"/>
 
         <Button
             android:id="@+id/deleteStratumInfo"
-            android:layout_width="wrap_content"
+            android:layout_below="@id/horizontal_guideline"
+            android:layout_marginTop="640dp"
+            android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
+            android:layout_centerHorizontal="true"
             android:background="@drawable/button_blue"
             android:text="删除信息"
             android:layout_marginBottom="40dp"
             android:textColor="@color/white"/>
-
-    </LinearLayout>
+    </RelativeLayout>
 
 </ScrollView>
 

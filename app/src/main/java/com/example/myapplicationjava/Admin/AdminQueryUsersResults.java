@@ -13,8 +13,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.myapplicationjava.R;
-import com.example.myapplicationjava.Tools.ConnectionUrl;
-import com.example.myapplicationjava.Tools.JsonResponseHandler;
+import com.example.myapplicationjava.Tools.Function.ConnectionUrl;
+import com.example.myapplicationjava.Tools.Function.JsonResponseHandler;
 import com.example.myapplicationjava.Tools.AdminMyAdapterQueryUser;
 import com.example.myapplicationjava.Tools.MyApplication;
 import com.example.myapplicationjava.Tools.UserInfo;
@@ -22,8 +22,6 @@ import com.example.myapplicationjava.Tools.UserInfo;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.UnsupportedEncodingException;
-import java.net.URLEncoder;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -41,7 +39,7 @@ public class AdminQueryUsersResults extends AppCompatActivity {
 
         Bundle extras = getIntent().getExtras();
 
-        String account = "",num = "",name = "",sex = "",tel = "";
+        String account = "",num = "",name = "",sex = "",tel = "",en = "";
 
         if (extras != null) {
             account = extras.getString("u_account", "");
@@ -49,63 +47,59 @@ public class AdminQueryUsersResults extends AppCompatActivity {
             name = extras.getString("u_name", "");
             sex = extras.getString("u_sex", "");
             tel = extras.getString("u_tel", "");
-
-        }   //从intent中获取数据
+            en = extras.getString("u_en", "");
+        }
 
         //recycle控件
         recyclerView = findViewById(R.id.RecyclerViewAdminQueryUsers);
 
-        //String Url = "http://118.178.138.167:3000/get/getImageInfo";   //接下来构建Url
         String Url = new ConnectionUrl().getUrl()+"/get/getUserInfo";
 
-        if (!(account.isEmpty() && num.isEmpty() && name.isEmpty() && sex.isEmpty() && tel.isEmpty())) {
-
-            try {
-
+        if (!(account.isEmpty() && num.isEmpty() && name.isEmpty() && sex.isEmpty() && tel.isEmpty() && en.isEmpty())) {
                 boolean isStart = true;
                 if (!account.isEmpty()) {
-                    Url += ("?account=" + URLEncoder.encode(account, "UTF-8"));
+                    Url += ("?account=" + account);
                     isStart = false;
                 }
                 if (!num.isEmpty()) {
                     if (isStart) {
-                        Url += ("?num=" + URLEncoder.encode(num, "UTF-8"));
+                        Url += ("?num=" + num);
                         isStart = false;
                     } else {
-                        Url += ("&num=" + URLEncoder.encode(num, "UTF-8"));
+                        Url += ("&num=" + num);
                     }
                 }
                 if (!name.isEmpty()) {
                     if (isStart) {
-                        Url += ("?name=" + URLEncoder.encode(String.valueOf(name), "UTF-8"));
+                        Url += ("?name=" + name);
                         isStart = false;
                     } else {
-                        Url += ("&name=" + URLEncoder.encode(String.valueOf(name), "UTF-8"));
+                        Url += ("&name=" + name);
                     }
                 }
                 if (!sex.isEmpty()) {
                     if (isStart) {
-                        Url += ("?sex=" + URLEncoder.encode(String.valueOf(sex), "UTF-8"));
+                        Url += ("?sex=" + sex);
                         isStart = false;
                     } else {
-                        Url += ("&sex=" + URLEncoder.encode(String.valueOf(sex), "UTF-8"));
+                        Url += ("&sex=" + sex);
                     }
                 }
                 if (!tel.isEmpty()) {
                     if (isStart) {
-                        Url += ("?tel=" + URLEncoder.encode(String.valueOf(tel), "UTF-8"));
+                        Url += ("?tel=" + tel);
                     } else {
-                        Url += ("&tel=" + URLEncoder.encode(String.valueOf(tel), "UTF-8"));
+                        Url += ("&tel=" + tel);
                     }
                 }
-
-            } catch (UnsupportedEncodingException e) {
-                throw new RuntimeException(e);
-            }
-
+                if (!en.isEmpty()) {
+                    if (isStart) {
+                        Url += ("?etName=" + en);
+                    } else {
+                        Url += ("&etName=" + en);
+                    }
+                }
         }
-
-        //Log.e("adminQueryResults", Url);
         JsonObjectRequest jsonObjectRequest = getJsonObjectRequest(Url);
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
 
@@ -142,6 +136,4 @@ public class AdminQueryUsersResults extends AppCompatActivity {
                 Log.e("HTTP Error", error.toString());
                 Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
             });}
-
-
 }

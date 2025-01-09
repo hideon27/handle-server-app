@@ -23,7 +23,7 @@ import androidx.core.content.FileProvider;
 import androidx.fragment.app.Fragment;
 
 import com.example.myapplicationjava.R;
-import com.example.myapplicationjava.Tools.SharedPreferencesUtils;
+import com.example.myapplicationjava.Tools.Function.SharedPreferencesUtils;
 import com.example.myapplicationjava.User.UserInsertStratums;
 import com.example.myapplicationjava.User.UserTakePhoto;
 
@@ -140,8 +140,6 @@ public class Fragment_home extends Fragment {
             Intent intent = new Intent(requireActivity(), UserInsertStratums.class);
             startActivity(intent);
         });
-
-
         return view;
     }
 
@@ -182,12 +180,7 @@ public class Fragment_home extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        // 检查特定 key 是否发生变化
-        if (SharedPreferencesUtils.hasKeyChanged("user_operate_inform")) {
-            loadAndDisplayRecords();
-            // 重置变化标志
-            SharedPreferencesUtils.resetKeyChangedFlag("user_operate_inform");
-        }
+        loadAndDisplayRecords();
     }
 
     private void loadAndDisplayRecords() {

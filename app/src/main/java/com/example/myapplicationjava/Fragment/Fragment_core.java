@@ -17,11 +17,11 @@ import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
-import com.example.myapplicationjava.Tools.AlertDialogUtil;
-import com.example.myapplicationjava.Tools.ConnectionUrl;
+import com.example.myapplicationjava.Tools.Function.AlertDialogUtil;
+import com.example.myapplicationjava.Tools.Function.ConnectionUrl;
 import com.example.myapplicationjava.R;
 import com.example.myapplicationjava.User.UserQueryCoresResults;
-import com.example.myapplicationjava.Tools.JsonResponseHandler;
+import com.example.myapplicationjava.Tools.Function.JsonResponseHandler;
 import com.example.myapplicationjava.Tools.MyApplication;
 import android.graphics.Typeface;
 import android.text.SpannableString;
@@ -38,7 +38,7 @@ public class Fragment_core extends Fragment {
     private View root;
 
     private int checkedItem = 0; // 岩芯默认选中的item
-    private EditText sidEditText, startEditText, endEditText, depthEditText, typeEditText,stratumEditText,uploaderNumEditText;
+    private EditText sidEditText, startEditText, endEditText, depthEditText, typeEditText,stratumEditText,uploaderNumEditText,coreIdEditText;
 
     public Fragment_core() {
         // Required empty public constructor
@@ -69,6 +69,7 @@ public class Fragment_core extends Fragment {
         spannableString.setSpan(boldSpan, startIndex, endIndex, SpannableString.SPAN_EXCLUSIVE_EXCLUSIVE);
         selectText.setText(spannableString);
 
+        coreIdEditText = root.findViewById(R.id.coreIdEditText);
         sidEditText = root.findViewById(R.id.SidEditText);
         startEditText = root.findViewById(R.id.StartEditText);
         endEditText = root.findViewById(R.id.EndEditText);
@@ -94,6 +95,7 @@ public class Fragment_core extends Fragment {
 
     private void selectRun() {
 
+        String imageId = coreIdEditText.getText().toString().trim();
         String imageName = sidEditText.getText().toString().trim();
         double segStart = getDouble(startEditText.getText().toString().trim());
         double segEnd = getDouble(endEditText.getText().toString().trim());
@@ -103,6 +105,7 @@ public class Fragment_core extends Fragment {
         String uploaderNum = uploaderNumEditText.getText().toString().trim();
 
         Intent intent = new Intent(requireActivity(), UserQueryCoresResults.class);
+        intent.putExtra("imageId", imageId);
         intent.putExtra("imageName", imageName);
         intent.putExtra("segStart", segStart);
         intent.putExtra("segEnd", segEnd);

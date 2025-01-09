@@ -6,29 +6,64 @@
     android:background="#F5F5F5"
     tools:context=".Fragment.Fragment_home">
 
-    <!-- 扩大后的展示信息的TextView区域 -->
-    <TextView
-        android:id="@+id/user_operate_inform"
+    <ImageView
+        android:id="@+id/user_operate_inform_image"
         android:layout_width="match_parent"
-        android:layout_height="500dp"
-        android:layout_marginStart="10dp"
+        android:layout_height="250dp"
+        android:layout_marginStart="0dp"
         android:layout_marginTop="10dp"
-        android:layout_marginEnd="10dp"
+        android:layout_marginEnd="0dp"
         android:layout_marginBottom="10dp"
         android:background="@android:color/white"
+        android:scaleType="centerCrop"
         android:gravity="center"
         android:padding="10dp"
-        android:text=""
-        android:textColor="@android:color/black"
-        android:textSize="16sp" />
+        android:src="@drawable/oip" />
+
+    <!-- 扩大后的展示信息的TextView区域 -->
+<!--    <TextView-->
+<!--        android:id="@+id/user_operate_inform"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="250dp"-->
+<!--        android:layout_marginStart="10dp"-->
+<!--        android:layout_marginTop="260dp"-->
+<!--        android:layout_marginEnd="10dp"-->
+<!--        android:layout_marginBottom="10dp"-->
+<!--        android:background="@android:color/white"-->
+<!--        android:gravity="center"-->
+<!--        android:padding="10dp"-->
+<!--        android:text=""-->
+<!--        android:textColor="@android:color/black"-->
+<!--        android:textSize="16sp" />-->
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/user_operate_inform_field"
+        android:layout_width="match_parent"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="260dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="10dp"
+        android:layout_height="250dp"
+        android:fillViewport="true">
+
+        <TextView
+            android:id="@+id/user_operate_inform"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textColor="@android:color/black"
+            android:padding="10dp"
+            android:text="您的文本内容"/>
+
+    </androidx.core.widget.NestedScrollView>
 
     <!-- 第一个按钮，布局调整使其与第二个按钮对称 -->
     <Button
         android:id="@+id/user_operate_inform_remove"
         android:layout_width="40dp"
         android:layout_height="40dp"
-        android:layout_alignEnd="@id/user_operate_inform"
-        android:layout_alignBottom="@id/user_operate_inform"
+        android:layout_alignEnd="@id/user_operate_inform_field"
+        android:layout_alignBottom="@id/user_operate_inform_field"
         android:background="@drawable/trash" />
 
     <Button
@@ -36,7 +71,7 @@
         android:layout_width="150dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="50dp"
-        android:layout_below="@id/user_operate_inform"
+        android:layout_below="@id/user_operate_inform_field"
         android:layout_toLeftOf="@+id/center_guide"
         android:layout_marginEnd="10dp"
         android:background="@drawable/button_blue"
@@ -52,7 +87,7 @@
         android:layout_height="0dp"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="50dp"
-        android:layout_below="@id/user_operate_inform" />
+        android:layout_below="@id/user_operate_inform_field" />
 
     <!-- 第二个按钮，布局调整使其与第一个按钮对称 -->
     <Button
@@ -60,7 +95,7 @@
         android:layout_width="150dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="50dp"
-        android:layout_below="@id/user_operate_inform"
+        android:layout_below="@id/user_operate_inform_field"
         android:layout_toRightOf="@id/center_guide"
         android:layout_marginStart="10dp"
         android:background="@drawable/button_blue"

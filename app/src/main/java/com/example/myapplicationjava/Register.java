@@ -12,9 +12,9 @@ import android.widget.Toast;
 
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
-import com.example.myapplicationjava.Tools.AlertDialogUtil;
-import com.example.myapplicationjava.Tools.ConnectionUrl;
-import com.example.myapplicationjava.Tools.JsonResponseHandler;
+import com.example.myapplicationjava.Tools.Function.AlertDialogUtil;
+import com.example.myapplicationjava.Tools.Function.ConnectionUrl;
+import com.example.myapplicationjava.Tools.Function.JsonResponseHandler;
 import com.example.myapplicationjava.Tools.MyApplication;
 
 import org.json.JSONArray;
@@ -67,7 +67,6 @@ public class Register extends AppCompatActivity {
     //显示单选框
     private void getTeamsName() {
 
-        //String url = "http://118.178.138.167:3000/getEngineeringTeamName";
         String url = new ConnectionUrl().getUrl()+"/getEngineeringTeamName";
 
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, url, null,
@@ -142,12 +141,11 @@ public class Register extends AppCompatActivity {
     //实现注册功能的函数
     private void registerForUser() {
 
-        //String registerUrl = "http://118.178.138.167:3000/post/register";    //注册请求的Url
         String registerUrl = new ConnectionUrl().getUrl()+"/post/register";
         String username = editTextUsername.getText().toString().trim();
         String password = editTextPassword.getText().toString().trim();
         String name = editTextName.getText().toString().trim();
-        String sex;
+        String sex = "";
         String number = editTextNumber.getText().toString().trim();
         String id = editTextID.getText().toString().trim();
         String email = editTextEmail.getText().toString().trim();
@@ -159,60 +157,66 @@ public class Register extends AppCompatActivity {
             // 如果有选中的 RadioButton
             RadioButton selectedRadioButton = findViewById(selectedId);
             sex = selectedRadioButton.getText().toString();
-        } else {
-            Toast.makeText(this,"请选择性别",Toast.LENGTH_SHORT).show();
+        }
+//        else {
+//            Toast.makeText(this,"请选择性别",Toast.LENGTH_SHORT).show();
+//            return;
+//        }
+//
+//        // 检查信息是否合法
+//        if (username.isEmpty() || password.isEmpty() || name.isEmpty() || number.isEmpty() ||
+//                id.isEmpty() || email.isEmpty() || tel.isEmpty() || en.isEmpty()) {
+//            Toast.makeText(this, "请填写完整信息", Toast.LENGTH_SHORT).show();
+//            return;
+//        }
+//
+//        if (password.length() < 8 || password.length() > 20) {
+//            Toast.makeText(this, "密码长度应为8~20位", Toast.LENGTH_SHORT).show();
+//            return;
+//        }
+//
+//        if (id.length() != 18) {
+//            Toast.makeText(this, "身份证号应为18位", Toast.LENGTH_SHORT).show();
+//            return;
+//        }
+//
+//        if (username.length() < 2 || username.length() > 12) {
+//            Toast.makeText(this, "用户名长度应为2~12位", Toast.LENGTH_SHORT).show();
+//            return;
+//        }
+//
+//        if (email.length() > 40) {
+//            Toast.makeText(this, "邮箱长度过长", Toast.LENGTH_SHORT).show();
+//            return;
+//        }
+//
+//        if (tel.length() > 15) {
+//            Toast.makeText(this, "电话号码长度过长", Toast.LENGTH_SHORT).show();
+//            return;
+//        }
+//
+//        if (name.length() > 25) {
+//            Toast.makeText(this, "名字长度过长", Toast.LENGTH_SHORT).show();
+//            return;
+//        }
+        if(username.isEmpty()||password.isEmpty()){
+            Toast.makeText(this, "用户名或密码为空", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // 检查信息是否合法
-        if (username.isEmpty() || password.isEmpty() || name.isEmpty() || number.isEmpty() ||
-                id.isEmpty() || email.isEmpty() || tel.isEmpty() || en.isEmpty()) {
-            Toast.makeText(this, "请填写完整信息", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        if (password.length() < 8 || password.length() > 20) {
-            Toast.makeText(this, "密码长度应为8~20位", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        if (id.length() != 18) {
-            Toast.makeText(this, "身份证号应为18位", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        if (username.length() < 2 || username.length() > 12) {
-            Toast.makeText(this, "用户名长度应为2~12位", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        if (email.length() > 40) {
-            Toast.makeText(this, "邮箱长度过长", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        if (tel.length() > 15) {
-            Toast.makeText(this, "电话号码长度过长", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        if (name.length() > 25) {
-            Toast.makeText(this, "名字长度过长", Toast.LENGTH_SHORT).show();
-            return;
-        }
 
         // 构造 JSON 请求体
         JSONObject jsonObject = new JSONObject();
         try {
             jsonObject.put("username", username);
             jsonObject.put("password", password);
-            jsonObject.put("name", name);
-            jsonObject.put("sex", sex);
-            jsonObject.put("number", number);
-            jsonObject.put("id", id);
-            jsonObject.put("email", email);
-            jsonObject.put("tel", tel);
-            jsonObject.put("en", en);
+            if (!name.isEmpty()) jsonObject.put("name", name);
+            if (!password.isEmpty()) jsonObject.put("sex", sex);
+            if (!number.isEmpty()) jsonObject.put("number", number);
+            if (!id.isEmpty()) jsonObject.put("id", id);
+            if (!email.isEmpty()) jsonObject.put("email", email);
+            if (!tel.isEmpty()) jsonObject.put("tel", tel);
+            if (!en.isEmpty()) jsonObject.put("en", en);
         } catch (JSONException e) {
             e.printStackTrace();
         }

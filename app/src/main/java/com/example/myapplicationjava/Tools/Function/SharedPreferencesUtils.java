@@ -1,4 +1,4 @@
-package com.example.myapplicationjava.Tools;
+package com.example.myapplicationjava.Tools.Function;
 
 import android.content.Context;
 import android.content.SharedPreferences;

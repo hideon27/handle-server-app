@@ -1,5 +1,6 @@
 package com.example.myapplicationjava.User;
 
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Bundle;
@@ -17,23 +18,26 @@ import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.android.volley.toolbox.StringRequest;
 import com.example.myapplicationjava.R;
-import com.example.myapplicationjava.Tools.ConnectionUrl;
-import com.example.myapplicationjava.Tools.JsonResponseHandler;
+import com.example.myapplicationjava.Tools.Function.CheckIntegrityUtil;
+import com.example.myapplicationjava.Tools.Function.ConnectionUrl;
+import com.example.myapplicationjava.Tools.Function.JsonResponseHandler;
 import com.example.myapplicationjava.Tools.MyApplication;
-import com.example.myapplicationjava.Tools.SharedPreferencesUtils;
+import com.example.myapplicationjava.Tools.Function.SharedPreferencesUtils;
 
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
+import java.text.SimpleDateFormat;
 
 public class UserQueryCoresView extends AppCompatActivity {
 
     private EditText photoNameShow, sidShow, startShow, endShow, depthShow, typeShow, timeShow, uploaderShow;
     private ImageView imageView;
-    String nameOld;
+    String imageId;
     private boolean isChange = false;
     private Button changeInfo, saveInfo, deleteInfo;
 
@@ -47,7 +51,7 @@ public class UserQueryCoresView extends AppCompatActivity {
         sharedPreferencesUtils = new SharedPreferencesUtils(this);
 
         String pictureName = Objects.requireNonNull(getIntent().getExtras()).getString("pictureName");  //获取图片名称
-
+        imageId = Objects.requireNonNull(getIntent().getExtras()).getString("imageId");
         imageView = findViewById(R.id.picture_show);
 
         photoNameShow = findViewById(R.id.photoNameShow);
@@ -65,9 +69,7 @@ public class UserQueryCoresView extends AppCompatActivity {
         deleteInfo = findViewById(R.id.deleteInfo);
 
 
-        String Url = new ConnectionUrl().getUrl()+"/change/showImageInfo?imageName=" + pictureName;
-
-
+        String Url = new ConnectionUrl().getUrl()+"/change/showImageInfo?imageId="+imageId+"&pictureName="+pictureName;
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, Url,null, response -> {
             JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
             String name, path, time, uploader, sid, start, end, depth, type;
@@ -83,14 +85,23 @@ public class UserQueryCoresView extends AppCompatActivity {
                     end = jsonObject.getString("segEnd");
                     depth = jsonObject.getString("segLen");
                     type = jsonObject.getString("segType");
-                    showImage(name);
+                    showImage(imageId);
                     photoNameShow.setText(name);
                     sidShow.setText(sid);
                     startShow.setText(start);
                     endShow.setText(end);
                     depthShow.setText(depth);
                     typeShow.setText(type);
-                    timeShow.setText(time);
+                    try {
+                        SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
+                        Date date = inputFormat.parse(time);
+                        SimpleDateFormat outputFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss");
+                        String formattedDateTime = outputFormat.format(date);
+                        timeShow.setText(formattedDateTime);
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+//                    timeShow.setText(time);
                     uploaderShow.setText(uploader); //展示好
                 }catch (JSONException e) {
                     e.printStackTrace();
@@ -114,11 +125,8 @@ public class UserQueryCoresView extends AppCompatActivity {
 
     }
 
-    public void showImage(String name) {
-        //String imageUrl = "http://118.178.138.167:3000/images/" + name + ".jpg";
-        String imageUrl = new ConnectionUrl().getUrl()+"/images/" + name + ".jpg";
-        //Glide.with(this).load(imageUrl).into(imageView); node.js
-
+    public void showImage(String imageId) {
+        String imageUrl = new ConnectionUrl().getUrl()+"/images/" + imageId + ".jpg";
         StringRequest stringRequest = new StringRequest(Request.Method.GET, imageUrl, response -> {
             byte[] decodedString = Base64.decode(response, Base64.DEFAULT);
             Bitmap decodedByte = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
@@ -131,10 +139,7 @@ public class UserQueryCoresView extends AppCompatActivity {
     }
 
 
-
-
-
-        public void changInfoMethod() {
+    public void changInfoMethod() {
         isUpBySelf(uploaderShow.getText().toString().trim());
     }
 
@@ -146,13 +151,13 @@ public class UserQueryCoresView extends AppCompatActivity {
 
         JSONObject jsonObject = new JSONObject();
         try {
+            jsonObject.put("imageId", imageId);
             jsonObject.put("imageName", photoNameShow.getText().toString().trim());
             jsonObject.put("stratumId", sidShow.getText().toString().trim());
             jsonObject.put("segStart", startShow.getText().toString().trim());
             jsonObject.put("segEnd", endShow.getText().toString().trim());
             jsonObject.put("segLen", depthShow.getText().toString().trim());
             jsonObject.put("segType", typeShow.getText().toString().trim());
-            jsonObject.put("oldImageName", nameOld);
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }
@@ -167,8 +172,11 @@ public class UserQueryCoresView extends AppCompatActivity {
                 endShow.setFocusable(false);
                 depthShow.setFocusable(false);
                 typeShow.setFocusable(false);
-                nameOld = null;
                 isChange = false;
+
+                CheckIntegrityUtil checkIntegrityUtil = new CheckIntegrityUtil(this,sidShow.getText().toString().trim(),"",
+                        photoNameShow.getText().toString().trim()+"已修改;岩柱" +sidShow.getText().toString().trim()+"完整性:","修改岩芯图片");
+                checkIntegrityUtil.checkStratumIntegrity(() -> {});
             }
             else {
                 Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
@@ -192,7 +200,7 @@ public class UserQueryCoresView extends AppCompatActivity {
 
         JSONObject jsonObject = new JSONObject();
         try {
-            jsonObject.put("imageName", photoNameShow.getText().toString().trim());
+            jsonObject.put("imageId", imageId);
             jsonObject.put("uploadNum", uploaderShow.getText().toString().trim());
         } catch (JSONException e) {
             throw new RuntimeException(e);
@@ -202,6 +210,11 @@ public class UserQueryCoresView extends AppCompatActivity {
             JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
             if (apiResponse.isSuccess()) {
                 Toast.makeText(this, "删除成功！", Toast.LENGTH_SHORT).show();
+
+                CheckIntegrityUtil checkIntegrityUtil = new CheckIntegrityUtil(this,sidShow.getText().toString().trim(),"",
+                        photoNameShow.getText().toString().trim()+"已删除;岩柱" +sidShow.getText().toString().trim()+"完整性:","删除岩芯图片");
+                checkIntegrityUtil.checkStratumIntegrity(() -> {});
+
                 finish();
             }
             else {
@@ -233,10 +246,9 @@ public class UserQueryCoresView extends AppCompatActivity {
             JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
             if (apiResponse.isSuccess()) {
                 Toast.makeText(this, "请修改！", Toast.LENGTH_SHORT).show();
-                nameOld = photoNameShow.getText().toString().trim();
+//                nameOld = photoNameShow.getText().toString().trim();
                 isChange = true;
-                // todo:目前图片不允许修改 ，涉及到主键问题需要和后端联通
-                //photoNameShow.setFocusableInTouchMode(true);
+                photoNameShow.setFocusableInTouchMode(true);
                 sidShow.setFocusableInTouchMode(true);
                 startShow.setFocusableInTouchMode(true);
                 endShow.setFocusableInTouchMode(true);

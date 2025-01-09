@@ -107,13 +107,42 @@
                 android:textColor="#666666"
                 android:textSize="18sp" />
 
-<!--            <TextView-->
-<!--                android:id="@+id/tvInform"-->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text="最近日志"
+                android:textColor="#333333"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+<!--            <androidx.appcompat.widget.AppCompatTextView-->
+<!--                android:id="@+id/tvOperateLog"-->
 <!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="50dp"-->
-<!--                android:layout_marginTop="20dp"-->
-<!--                android:hint="提示消息"-->
+<!--                android:layout_height="200dp"-->
+<!--                android:drawablePadding="5dp"-->
+<!--                android:hint="日志"-->
+<!--                android:padding="10dp"-->
+<!--                android:textColor="#666666"-->
 <!--                android:textSize="18sp" />-->
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/tvOperateLog_field"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:fillViewport="true">
+                <TextView
+                    android:id="@+id/tvOperateLog"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="5dp"
+                    android:hint="日志"
+                    android:padding="10dp"
+                    android:textColor="#666666"
+                    android:textSize="18sp" />
+
+            </androidx.core.widget.NestedScrollView>
+
         </LinearLayout>
 
     </ScrollView>

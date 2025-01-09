@@ -12,8 +12,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.myapplicationjava.R;
-import com.example.myapplicationjava.Tools.ConnectionUrl;
-import com.example.myapplicationjava.Tools.JsonResponseHandler;
+import com.example.myapplicationjava.Tools.Function.ConnectionUrl;
+import com.example.myapplicationjava.Tools.Function.JsonResponseHandler;
 import com.example.myapplicationjava.Tools.UserMyAdapterQueryCore;
 import com.example.myapplicationjava.Tools.MyApplication;
 import com.example.myapplicationjava.Tools.ImageInfo;
@@ -42,10 +42,11 @@ public class UserQueryCoresResults extends AppCompatActivity {
 
         Bundle extras = getIntent().getExtras();
 
-        String imageName = "",segType = "",stratumId = "",uploaderNum = "";
+        String imageName = "",segType = "",stratumId = "",uploaderNum = "",imageId = "";
         double segStart = -1.0,segEnd = -1.0,segLen = -1.0;
 
         if (extras != null) {
+            imageId = extras.getString("imageId", "");
             imageName = extras.getString("imageName", "");
             segStart = extras.getDouble("segStart", -1.0);
             segEnd = extras.getDouble("segEnd", -1.0);
@@ -59,11 +60,9 @@ public class UserQueryCoresResults extends AppCompatActivity {
 
         //recycle控件
         recyclerView = findViewById(R.id.RecyclerViewUserQueryCores);
-
-        //String Url = "http://118.178.138.167:3000/get/getImageInfo";   //接下来构建Url
         String Url = new ConnectionUrl().getUrl()+"/get/getImageInfo";
 
-        if (!(imageName.isEmpty() && segType.isEmpty() && segLen < 0 && segEnd < 0 && segStart < 0 && stratumId.isEmpty() && uploaderNum.isEmpty())) {
+        if (!(imageId.isEmpty() && imageName.isEmpty() && segType.isEmpty() && segLen < 0 && segEnd < 0 && segStart < 0 && stratumId.isEmpty() && uploaderNum.isEmpty())) {
 
             try {
 
@@ -71,6 +70,14 @@ public class UserQueryCoresResults extends AppCompatActivity {
                 if(!imageName.isEmpty()){
                     Url += ("?imageName=" + URLEncoder.encode(imageName, "UTF-8"));
                     isStart = false;
+                }
+                if (!imageId.isEmpty()) {
+                    if (isStart) {
+                        Url += ("?imageId=" + URLEncoder.encode(imageId, "UTF-8"));
+                        isStart = false;
+                    } else {
+                        Url += ("&imageId=" + URLEncoder.encode(imageId, "UTF-8"));
+                    }
                 }
                 if (!segType.isEmpty()) {
                     if (isStart) {
@@ -136,11 +143,12 @@ public class UserQueryCoresResults extends AppCompatActivity {
                     JSONArray jsonArray = apiResponse.getData().getJSONArray("result");
                     for (int i = 0; i < jsonArray.length(); i++) {
                         JSONObject jsonObject1 = jsonArray.getJSONObject(i);
+                        String pictureId = jsonObject1.getString("imageId");
                         String pictureName = jsonObject1.getString("imageName");
                         String sName = jsonObject1.getString("stratumName");
                         double start = Double.parseDouble(jsonObject1.getString("segStart"));
                         double end = Double.parseDouble(jsonObject1.getString("segEnd"));
-                        imageInfoList.add(new ImageInfo(pictureName, sName, start, end));
+                        imageInfoList.add(new ImageInfo(pictureId,pictureName, sName, start, end));
                     }
                     userMyAdapterQueryCore = new UserMyAdapterQueryCore(imageInfoList);
                     recyclerView.setAdapter(userMyAdapterQueryCore);

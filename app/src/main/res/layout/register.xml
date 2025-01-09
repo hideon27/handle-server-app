@@ -19,9 +19,6 @@
             android:textSize="30sp"
             android:layout_marginTop="30dp"/>
 
-
-
-
         <EditText
             android:id="@+id/editTextUsername"
             android:layout_width="match_parent"
@@ -51,7 +48,7 @@
             android:id="@+id/editTextName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="姓名"
+            android:hint="姓名(非必要)"
             android:background="@drawable/edit_text_bg"
             android:padding="15dp"
             android:paddingStart="20dp"
@@ -63,7 +60,7 @@
             android:id="@+id/editTextNumber"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="工号"
+            android:hint="工号(非必要)"
             android:background="@drawable/edit_text_bg"
             android:padding="15dp"
             android:paddingStart="20dp"
@@ -98,7 +95,7 @@
             android:id="@+id/editTextID"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="身份证号"
+            android:hint="身份证号(非必要)"
             android:background="@drawable/edit_text_bg"
             android:padding="15dp"
             android:paddingStart="20dp"
@@ -110,7 +107,7 @@
             android:id="@+id/editTextEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="邮箱"
+            android:hint="邮箱(非必要)"
             android:background="@drawable/edit_text_bg"
             android:padding="15dp"
             android:paddingStart="20dp"
@@ -123,7 +120,7 @@
             android:id="@+id/editTextTel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="电话"
+            android:hint="电话(非必要)"
             android:background="@drawable/edit_text_bg"
             android:padding="15dp"
             android:paddingStart="20dp"
@@ -136,7 +133,7 @@
             android:id="@+id/editTextEn"
             android:layout_width="250dp"
             android:layout_height="wrap_content"
-            android:hint="选择所属工程队"
+            android:hint="选择所属工程队(非必要)"
             android:layout_below="@id/editTextTel"
             android:layout_marginTop="10dp"
             android:padding="15dp"

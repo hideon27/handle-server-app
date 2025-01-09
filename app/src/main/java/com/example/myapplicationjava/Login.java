@@ -13,10 +13,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.myapplicationjava.Admin.AdminQueryUsers;
-import com.example.myapplicationjava.Tools.ConnectionUrl;
-import com.example.myapplicationjava.Tools.JsonResponseHandler;
+import com.example.myapplicationjava.Tools.Function.ConnectionUrl;
+import com.example.myapplicationjava.Tools.Function.JsonResponseHandler;
 import com.example.myapplicationjava.Tools.MyApplication;
-import com.example.myapplicationjava.Tools.SharedPreferencesUtils;
+import com.example.myapplicationjava.Tools.Function.SharedPreferencesUtils;
 import com.example.myapplicationjava.User.UserFunctionSelect;
 
 import org.json.JSONException;
@@ -79,17 +79,19 @@ public class Login extends AppCompatActivity {
         if (isUser){
         return new JsonObjectRequest(Request.Method.POST, loginUrl, userJson, response -> {
                 // 处理登录成功的响应
-                String token = null;
+                String token = null,userId = null;
                 JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
                 if (apiResponse.isSuccess()) {
                     // 如果成功，获取 token
                     try {
                         token = apiResponse.getData().getString("token");
+                        userId = apiResponse.getData().getString("userId");
                     } catch (JSONException e) {
                         e.printStackTrace();
                     }
 
                     sharedPreferencesUtils.putString("token", token);
+                    sharedPreferencesUtils.putString("userId", userId);
                     sharedPreferencesUtils.putString("currentAccount", currentAccount);
 
                     Toast.makeText(this, "登录成功", Toast.LENGTH_SHORT).show();
@@ -109,17 +111,17 @@ public class Login extends AppCompatActivity {
         else{
         return new JsonObjectRequest(Request.Method.POST, loginUrlAdmin, userJson,
                 response -> {
-                    String token = null;
+                    String token = null,userId = null;
                     JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
                     if (apiResponse.isSuccess()) {
                         try {
                             token = apiResponse.getData().getString("token");
+                            userId = apiResponse.getData().getString("userId");
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
-
-
                         sharedPreferencesUtils.putString("token", token);
+                        sharedPreferencesUtils.putString("userId", userId);
                         sharedPreferencesUtils.putString("currentAccount", currentAccount);
 
                         Toast.makeText(this, "登录成功", Toast.LENGTH_SHORT).show();

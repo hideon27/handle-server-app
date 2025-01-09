@@ -1,313 +1,385 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_height="match_parent"
+<ScrollView xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    xmlns:tools="http://schemas.android.com/tools">
+    android:layout_height="wrap_content"
+    xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <LinearLayout
+    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_marginTop="10dp"
+        android:layout_centerHorizontal="true">
 
         <ImageView
             android:id="@+id/picture_show"
-            android:layout_width="200dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="40dp"
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_marginTop="10dp"
             android:adjustViewBounds="true"
-            android:maxWidth="300dp"
+            android:maxWidth="250dp"
             android:maxHeight="250dp"
-            android:layout_gravity="center"
+            android:layout_centerHorizontal="true"
             android:src="@drawable/sky2"/>
 
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/coreQueryByName"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="30dp">
+            android:layout_below="@+id/picture_show"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/coreQueryByNameText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="图片名称："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
 
             <EditText
                 android:id="@+id/photoNameShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="图片名称"
-                android:maxLines="1"
-                android:paddingStart="20dp"
-                android:focusable="false"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="图片名称"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/coreQueryByNameText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:focusable="false"
+                android:layout_marginStart="140dp"
+                />
+        </RelativeLayout>
 
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/coreQueryBySid"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_below="@+id/coreQueryByName"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/coreQueryBySidText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="所属岩柱："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
 
             <EditText
                 android:id="@+id/sidShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="岩柱id"
-                android:focusable="false"
-                android:maxLines="1"
-                android:paddingStart="20dp"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="岩柱id"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/coreQueryBySidText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                android:focusable="false"
+                />
+        </RelativeLayout>
 
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/coreQueryByStart"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_below="@+id/coreQueryBySid"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/coreQueryByStartText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="段开始："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
-
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
             <EditText
                 android:id="@+id/startShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="段开始"
-                android:focusable="false"
-                android:maxLines="1"
-                android:paddingStart="20dp"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="段开始"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/coreQueryByStartText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                android:focusable="false"
+                />
 
-        </LinearLayout>
+        </RelativeLayout>
 
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/coreQueryByEnd"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_below="@+id/coreQueryByStart"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/coreQueryByEndText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="段结束："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
 
             <EditText
                 android:id="@+id/endShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="段结束"
-                android:focusable="false"
-                android:maxLines="1"
-                android:paddingStart="20dp"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="段结束"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/coreQueryByEndText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                android:focusable="false"
+                />
+        </RelativeLayout>
 
-        </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="wrap_content"
+
+        <RelativeLayout
+            android:id="@+id/coreQueryByDepth"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_below="@+id/coreQueryByEnd"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/coreQueryByDepthText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="深度："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
 
             <EditText
                 android:id="@+id/depthShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="深度"
-                android:focusable="false"
-                android:maxLines="1"
-                android:paddingStart="20dp"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="深度"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/coreQueryByDepthText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                android:focusable="false"
+                />
 
-        </LinearLayout>
+        </RelativeLayout>
 
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/coreQueryByType"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_below="@+id/coreQueryByDepth"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
 
             <TextView
+                android:id="@+id/coreQueryByTypeText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="岩芯类型："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
+
 
             <EditText
                 android:id="@+id/typeShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="岩芯类型"
-                android:focusable="false"
-                android:maxLines="1"
-                android:paddingStart="20dp"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="岩芯类型"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/coreQueryByTypeText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                android:focusable="false"
+                />
+        </RelativeLayout>
 
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/coreQueryByTime"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_below="@+id/coreQueryByType"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/coreQueryByTimeText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="上传时间："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
-
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
             <EditText
                 android:id="@+id/timeShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="上传时间"
-                android:focusable="false"
-                android:maxLines="1"
-                android:paddingStart="20dp"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="上传时间"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/coreQueryByTimeText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                android:focusable="false"
+                />
 
-        </LinearLayout>
+        </RelativeLayout>
 
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <RelativeLayout
+            android:id="@+id/coreQueryByUploader"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="10dp">
+            android:layout_below="@+id/coreQueryByTime"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
 
             <TextView
+                android:id="@+id/coreQueryByUploaderText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:text="采集者："
-                android:layout_gravity="center_vertical"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="20dp"/>
 
             <EditText
                 android:id="@+id/uploaderShow"
                 android:layout_width="250dp"
-                android:layout_height="50dp"
-                android:layout_gravity="center_vertical"
-                android:alpha="0.95"
-                android:autofillHints=""
-                android:background="@drawable/edit_text_bg"
-                android:hint="采集者ID"
-                android:focusable="false"
-                android:maxLines="1"
-                android:paddingStart="20dp"
+                android:layout_height="wrap_content"
                 android:textSize="16sp"
-                tools:ignore="NotSibling,RtlSymmetry" />
+                android:hint="采集者ID"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/coreQueryByUploaderText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                android:focusable="false"
+                />
 
-        </LinearLayout>
+        </RelativeLayout>
 
-        <LinearLayout
-            android:layout_width="wrap_content"
+        <!-- 添加一条水平的对准线 -->
+        <View
+            android:id="@+id/horizontal_guideline"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="?android:attr/listDivider"
+            android:visibility="invisible"
+            android:layout_centerVertical="true"/>
+
+        <!-- 添加一条垂直的对准线 -->
+        <View
+            android:id="@+id/vertical_guideline"
+            android:layout_width="1dp"
+            android:layout_height="match_parent"
+            android:background="?android:attr/listDivider"
+            android:visibility="invisible"
+            android:layout_centerHorizontal="true"/>
+
+        <Button
+            android:id="@+id/changeInfo"
+            android:layout_below="@id/horizontal_guideline"
+            android:layout_marginTop="760dp"
+            android:layout_toLeftOf="@+id/vertical_guideline"
+            android:layout_marginEnd="30dp"
+            android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_marginTop="30dp"
-            android:layout_marginBottom="20dp"
-            android:layout_gravity="center_horizontal">
+            android:text="修改信息"
+            android:textColor="@color/white"
+            android:background="@drawable/button_blue"/>
 
-            <Button
-                android:id="@+id/changeInfo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="修改信息"
-                android:textColor="@color/white"
-                android:background="@drawable/button_blue"/>
-
-            <Button
-                android:id="@+id/saveInfo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="50dp"
-                android:background="@drawable/button_blue"
-                android:text="保存修改"
-                android:textColor="@color/white"/>
-
-
-        </LinearLayout>
+        <Button
+            android:id="@+id/saveInfo"
+            android:layout_below="@id/horizontal_guideline"
+            android:layout_marginTop="760dp"
+            android:layout_toRightOf="@+id/vertical_guideline"
+            android:layout_width="100dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="30dp"
+            android:background="@drawable/button_blue"
+            android:text="保存修改"
+            android:textColor="@color/white"/>
 
         <Button
             android:id="@+id/deleteInfo"
-            android:layout_width="wrap_content"
+            android:layout_below="@id/horizontal_guideline"
+            android:layout_marginTop="820dp"
+            android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
+            android:layout_centerHorizontal="true"
             android:background="@drawable/button_blue"
             android:text="删除信息"
             android:layout_marginBottom="40dp"
             android:textColor="@color/white"/>
 
-    </LinearLayout>
+    </RelativeLayout>
+
 
 </ScrollView>
 

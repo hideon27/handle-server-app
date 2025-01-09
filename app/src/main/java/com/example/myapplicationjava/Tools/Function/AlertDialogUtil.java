@@ -1,4 +1,4 @@
-package com.example.myapplicationjava.Tools;
+package com.example.myapplicationjava.Tools.Function;
 
 import android.app.AlertDialog;
 import android.content.Context;
@@ -11,6 +11,8 @@ import android.widget.ListView;
 import android.widget.ArrayAdapter;
 import androidx.annotation.LayoutRes;
 import androidx.annotation.IdRes;
+
+import com.example.myapplicationjava.Tools.Function.AlertDialogFuzzyArrayAdapter;
 
 import java.util.concurrent.atomic.AtomicReference;
 

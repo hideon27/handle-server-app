@@ -82,7 +82,6 @@
             android:layout_below="@id/info"
             android:alpha="0.95"
             tools:ignore="NotSibling,RtlSymmetry"
-            android:editable="false"
             />
 
         <RelativeLayout

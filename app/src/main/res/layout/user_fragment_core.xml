@@ -21,10 +21,50 @@
             android:textColor="@color/black"/>
 
         <RelativeLayout
-            android:id="@+id/selectBySID"
+            android:id="@+id/selectByCoreId"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/selectText"
+            android:layout_marginTop="20dp"
+            android:layout_centerHorizontal="true">
+
+            <TextView
+                android:id="@+id/coreIdText"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:text="岩芯id:"
+                android:textSize="16sp"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="20dp"
+                />
+
+
+            <EditText
+                android:id="@+id/coreIdEditText"
+                android:layout_width="250dp"
+                android:layout_height="wrap_content"
+                android:textSize="16sp"
+                android:hint="请输入"
+                android:paddingStart="20dp"
+                android:padding="15dp"
+                android:maxLines="1"
+                android:background="@drawable/edit_text_bg"
+                android:autofillHints=""
+                android:layout_toEndOf="@+id/coreIdText"
+                android:alpha="0.95"
+                tools:ignore="RtlSymmetry"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="140dp"
+                />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/selectBySID"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/selectByCoreId"
             android:layout_marginTop="20dp"
             android:layout_centerHorizontal="true">
 
@@ -72,7 +112,7 @@
                 android:id="@+id/StartText"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:text="段开始"
+                android:text="段开始："
                 android:textSize="16sp"
                 android:layout_centerVertical="true"
                 android:layout_alignParentStart="true"
@@ -112,7 +152,7 @@
                 android:id="@+id/EndText"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:text="段结束"
+                android:text="段结束："
                 android:textSize="16sp"
                 android:layout_centerVertical="true"
                 android:layout_alignParentStart="true"
@@ -233,7 +273,7 @@
                 android:id="@+id/StratumText"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:text="岩芯类型:"
+                android:text="岩柱类型:"
                 android:textSize="16sp"
                 android:layout_centerVertical="true"
                 android:layout_alignParentStart="true"

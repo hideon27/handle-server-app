@@ -13,12 +13,15 @@ import androidx.fragment.app.Fragment;
 import com.android.volley.Request;
 import com.android.volley.toolbox.JsonObjectRequest;
 import com.example.myapplicationjava.R;
-import com.example.myapplicationjava.Tools.ConnectionUrl;
-import com.example.myapplicationjava.Tools.JsonResponseHandler;
+import com.example.myapplicationjava.Tools.Function.ConnectionUrl;
+import com.example.myapplicationjava.Tools.Function.JsonResponseHandler;
+import com.example.myapplicationjava.Tools.Function.OperateLogUtil;
 import com.example.myapplicationjava.Tools.MyApplication;
-import com.example.myapplicationjava.Tools.SharedPreferencesUtils;
+import com.example.myapplicationjava.Tools.Function.SharedPreferencesUtils;
 
+import org.json.JSONArray;
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -30,8 +33,8 @@ public class Fragment_profile extends Fragment {
 
 
     private View root;
-    private TextView tvName,tvAccount,tvEmail,tvTel,tvRegDate,tvNum;
-
+    private TextView tvName,tvAccount,tvEmail,tvTel,tvRegDate,tvNum,tvOperateLog;
+    private String id="";
     private SharedPreferencesUtils sharedPreferencesUtils;
     public Fragment_profile() {
 
@@ -57,7 +60,7 @@ public class Fragment_profile extends Fragment {
         tvTel = root.findViewById(R.id.tvTel);
         tvRegDate = root.findViewById(R.id.tvRegDate);
         tvNum = root.findViewById(R.id.tvNum);
-
+        tvOperateLog = root.findViewById(R.id.tvOperateLog);
         profile();
 
 
@@ -65,11 +68,15 @@ public class Fragment_profile extends Fragment {
         return root;
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        profile();
+    }
+
     public void profile(){
         String token = sharedPreferencesUtils.getString("token", "");
         String Url = new ConnectionUrl().getUrl()+"/userinfo";
-
-
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, Url,null, response -> {
                 JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
                 if (apiResponse.isSuccess()) {
@@ -79,6 +86,11 @@ public class Fragment_profile extends Fragment {
                         tvAccount.setText(apiResponse.getData().getJSONObject("result").getString("uAccount"));
                         tvEmail.setText(apiResponse.getData().getJSONObject("result").getString("uEmail"));
                         tvTel.setText(apiResponse.getData().getJSONObject("result").getString("uTel"));
+                        id = apiResponse.getData().getJSONObject("result").getString("id");
+
+                        new OperateLogUtil().getOperateLog(id,result1 ->{
+                            tvOperateLog.setText(result1);
+                        });
 
                         try {
                             // 先将字符串解析成Date对象，这里要注意时区等问题，原字符串中带有时区信息
@@ -113,7 +125,6 @@ public class Fragment_profile extends Fragment {
                 return headers;
             }
         };
-
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
 
     }

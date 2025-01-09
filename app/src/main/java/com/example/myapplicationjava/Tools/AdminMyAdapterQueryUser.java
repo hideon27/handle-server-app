@@ -51,7 +51,7 @@ public class AdminMyAdapterQueryUser extends RecyclerView.Adapter<AdminMyAdapter
         holder.itemView.setOnClickListener( v -> {
             Intent intent = new Intent(context, AdminQueryUsersView.class);
             intent.putExtra("account", mData.get(position).getAccount());
-            Log.e("1",mData.get(position).getAccount());
+//            Log.e("1",mData.get(position).getAccount());
             context.startActivity(intent);
 
             if (context != null) {

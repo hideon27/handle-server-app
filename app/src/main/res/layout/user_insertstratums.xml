@@ -7,7 +7,7 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="60dp"
         android:layout_centerHorizontal="true">
 
 
@@ -42,7 +42,7 @@
                 android:layout_width="250dp"
                 android:layout_height="wrap_content"
                 android:textSize="16sp"
-                android:hint="岩柱id"
+                android:hint="岩柱id(无需填写)"
                 android:paddingStart="20dp"
                 android:padding="15dp"
                 android:maxLines="1"
@@ -51,6 +51,7 @@
                 android:layout_toEndOf="@+id/stratumInsertIdText"
                 android:alpha="0.95"
                 tools:ignore="RtlSymmetry"
+                android:focusable="false"
                 android:layout_alignParentStart="true"
                 android:layout_marginStart="140dp"
                 />
@@ -156,7 +157,7 @@
                 android:layout_width="250dp"
                 android:layout_height="wrap_content"
                 android:textSize="16sp"
-                android:hint="岩柱地址"
+                android:hint="岩柱地址(非必要)"
                 android:paddingStart="20dp"
                 android:padding="15dp"
                 android:maxLines="1"
@@ -183,7 +184,7 @@
                 android:id="@+id/stratumInsertProText"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:text="所属项目："
+                android:text="所属项目:"
                 android:textSize="16sp"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="20dp"/>
@@ -193,7 +194,7 @@
                 android:layout_width="250dp"
                 android:layout_height="wrap_content"
                 android:textSize="16sp"
-                android:hint="所属项目"
+                android:hint="所属项目(非必要)"
                 android:paddingStart="20dp"
                 android:padding="15dp"
                 android:maxLines="1"

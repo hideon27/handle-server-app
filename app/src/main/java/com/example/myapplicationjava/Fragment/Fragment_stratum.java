@@ -62,7 +62,6 @@ public class Fragment_stratum extends Fragment {
         stratumSearchIntegrityEditText = root.findViewById(R.id.stratumSearchIntegrityEditText);
 
         Button searchSelect = root.findViewById(R.id.stratumSearchSearch);
-        //todo: 演示先删除
         searchSelect.setOnClickListener(v -> selectRun());
         return root;
     }
