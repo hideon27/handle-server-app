@@ -22,13 +22,13 @@ public class VolleyMultipartRequest extends Request<NetworkResponse> {
 
     private final Response.Listener<NetworkResponse> mListener;
     private final byte[] mImageData;
-    private String fileName;
+    private String imageId;
 
-    public VolleyMultipartRequest(String url, byte[] imageData, String fileName,  Response.Listener<NetworkResponse> listener, Response.ErrorListener errorListener) {
+    public VolleyMultipartRequest(String url, byte[] imageData, String imageId,  Response.Listener<NetworkResponse> listener, Response.ErrorListener errorListener) {
         super(Method.POST, url, errorListener);
         this.mListener = listener;
         this.mImageData = imageData;
-        this.fileName = fileName;
+        this.imageId = imageId;
     }
 
     @Override
@@ -42,12 +42,21 @@ public class VolleyMultipartRequest extends Request<NetworkResponse> {
         DataOutputStream dos = new DataOutputStream(bos);
 
         try {
+            // 添加 imageId 字段
             dos.writeBytes(TWO_HYPHENS + BOUNDARY + LINE_END);
-            dos.writeBytes("Content-Disposition: form-data; name=\"picture\"; filename=\"" + fileName + ".jpg\"" + LINE_END);
+            dos.writeBytes("Content-Disposition: form-data; name=\"image_id\"" + LINE_END);
+            dos.writeBytes(LINE_END);
+            dos.writeBytes(imageId + LINE_END);
+
+            // 添加图片文件字段
+            dos.writeBytes(TWO_HYPHENS + BOUNDARY + LINE_END);
+            dos.writeBytes("Content-Disposition: form-data; name=\"picture\"; filename=\"" + imageId + ".jpg\"" + LINE_END);
             dos.writeBytes("Content-Type: image/jpeg" + LINE_END);
             dos.writeBytes(LINE_END);
             dos.write(mImageData);
             dos.writeBytes(LINE_END);
+
+            // 结束标记
             dos.writeBytes(TWO_HYPHENS + BOUNDARY + TWO_HYPHENS + LINE_END);
             dos.flush();
             return bos.toByteArray();

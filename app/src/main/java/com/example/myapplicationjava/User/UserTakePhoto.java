@@ -119,8 +119,8 @@ public class UserTakePhoto extends AppCompatActivity {
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream);
             byte[] imageBytes = byteArrayOutputStream.toByteArray();
-            String photoName = photo_name.getText().toString().trim();
-            VolleyMultipartRequest volleyMultipartRequest = new VolleyMultipartRequest(uploadImageURL, imageBytes, photoName, response -> {
+//            String photoName = photo_name.getText().toString().trim();
+            VolleyMultipartRequest volleyMultipartRequest = new VolleyMultipartRequest(uploadImageURL, imageBytes, picture_default_name, response -> {
                 try {
                     String jsonResponse = new String(response.data, HttpHeaderParser.parseCharset(response.headers));
                     JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(new JSONObject(jsonResponse));

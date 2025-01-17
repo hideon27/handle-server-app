@@ -10,6 +10,7 @@ public class ConnectionUrl {
     private static final String IP_LOCALHOST = "127.0.0.1"; // 本地
     private static final String IP_CLOUD_PROD = "110.40.170.232"; // 正式云服务器
     private static final String URL_INNER_NET = "http://1nd0165zd5753.vicp.fun"; // 内网穿透服务器
+    private static final String test = "http://103228282ibgn.vicp.fun";
     private static final String PORT = "3000";
 
     public ConnectionUrl() {}
@@ -20,8 +21,8 @@ public class ConnectionUrl {
      * @throws IllegalArgumentException 如果URL无效
      */
     public String getUrl() {
-//        String url = URL_INNER_NET;
-        String url = "http://" + IP_AVD + ":" + PORT;
+        String url = URL_INNER_NET;
+//        String url = "http://" + IP_AVD + ":" + PORT;
         try {
             new URL(url); // 检查URL是否有效
         } catch (MalformedURLException e) {
