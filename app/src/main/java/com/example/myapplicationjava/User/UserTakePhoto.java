@@ -25,6 +25,7 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 
+import com.android.volley.DefaultRetryPolicy;
 import com.android.volley.Request;
 import com.android.volley.toolbox.HttpHeaderParser;
 import com.android.volley.toolbox.JsonObjectRequest;
@@ -62,7 +63,7 @@ public class UserTakePhoto extends AppCompatActivity {
     private String token,currentAccount,picture_default_name;
     private String stratum_id_array[],stratum_name_array[],stratum_len_array[];//岩柱id、name、len记录
     //五个按钮的控件
-    private Button uploadPhotoButton, takePhotoButton, detectPicture, upload, SID_choose,userTakePhotoInsertStratumButton;
+    private Button uploadPhotoButton, takePhotoButton, detectPicture, upload, SID_choose,userTakePhotoInsertStratumButton,imageUpload;
     //所有edittext的控件
     private EditText photo_name, m_start, m_end, m_depth, m_type, SIDname, stratum_len;
 
@@ -87,6 +88,7 @@ public class UserTakePhoto extends AppCompatActivity {
 
         uploadPhotoButton = findViewById(R.id.tp_reload_from_album);
         takePhotoButton = findViewById(R.id.tp_re_picture);
+        imageUpload = findViewById(R.id.tp_upload_picture);
         detectPicture = findViewById(R.id.detect);
         upload = findViewById(R.id.submit_picture);
         SID_choose = findViewById(R.id.SID_Choose);
@@ -107,23 +109,61 @@ public class UserTakePhoto extends AppCompatActivity {
         currentAccount = sharedPreferencesUtils.getString("currentAccount", "");
 
         picture_default_name = currentAccount + new SimpleDateFormat("yyyyMMddHHmmss", Locale.getDefault()).format(new Date());
-        //photo_name.setText(picture_default_name);
-        detectPicture.setOnClickListener(v -> {
+
+
+        imageUpload.setOnClickListener(v -> {
+            // 处理时间监测
+            long startTime = System.currentTimeMillis(); // 获取当前时间戳
+
             // 先改变按钮样式，使其看起来处于不可点击状态（比如改变背景颜色、文字颜色等，这里以改变背景颜色为例）
-            detectPicture.setBackground(ContextCompat.getDrawable(this, R.drawable.button_gray));  // 设置一个表示不可点击的背景颜色，需在colors.xml中定义该颜色资源
-            detectPicture.setTextColor(ContextCompat.getColor(this, R.color.white));  // 可选，改变文字颜色使其看起来更像不可点击状态，同样需定义对应颜色资源
-            detectPicture.setEnabled(false);  // 设置按钮不可点击
-            String uploadImageURL = new ConnectionUrl().getUrl()+"/uploadimage";
+            imageUpload.setBackground(ContextCompat.getDrawable(this, R.drawable.button_gray));  // 设置一个表示不可点击的背景颜色，需在colors.xml中定义该颜色资源
+            imageUpload.setTextColor(ContextCompat.getColor(this, R.color.white));  // 可选，改变文字颜色使其看起来更像不可点击状态，同样需定义对应颜色资源
+            imageUpload.setEnabled(false);  // 设置按钮不可点击
+            String uploadImageURL = new ConnectionUrl().getUrl()+"/image/upload";
             BitmapDrawable drawable = (BitmapDrawable) image.getDrawable();
             Bitmap bitmap = drawable.getBitmap();
             ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
             bitmap.compress(Bitmap.CompressFormat.JPEG, 100, byteArrayOutputStream);
             byte[] imageBytes = byteArrayOutputStream.toByteArray();
-//            String photoName = photo_name.getText().toString().trim();
             VolleyMultipartRequest volleyMultipartRequest = new VolleyMultipartRequest(uploadImageURL, imageBytes, picture_default_name, response -> {
                 try {
+                    long endTime = System.currentTimeMillis(); // 获取当前时间戳
+                    long elapsedTime = endTime - startTime; // 计算 API 请求所用的时间
+                    Log.d("Image Size", "上传图片大小： " + imageBytes.length / 1024 + " KB");
+                    Log.d("API Request Time", "API 请求所用时间： " + elapsedTime + " ms");
+
                     String jsonResponse = new String(response.data, HttpHeaderParser.parseCharset(response.headers));
                     JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(new JSONObject(jsonResponse));
+                    if(apiResponse.isSuccess()){
+                        Toast.makeText(this, "上传图片成功", Toast.LENGTH_SHORT).show();
+                    }
+                    else {
+                        Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
+                        Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                } catch (UnsupportedEncodingException | JSONException e) {
+                    e.printStackTrace();
+                } finally {
+                    // 最终变为原来的样式
+                    restoreImagePictureButton();
+                }
+            }, error -> {
+                Log.e("HTTP Error", error.toString());
+                Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
+                restoreImagePictureButton();
+            });
+            MyApplication.getInstance().getRequestQueue().add(volleyMultipartRequest);
+        });
+
+        detectPicture.setOnClickListener(v -> {
+            // 先改变按钮样式，使其看起来处于不可点击状态（比如改变背景颜色、文字颜色等，这里以改变背景颜色为例）
+            detectPicture.setBackground(ContextCompat.getDrawable(this, R.drawable.button_gray));  // 设置一个表示不可点击的背景颜色，需在colors.xml中定义该颜色资源
+            detectPicture.setTextColor(ContextCompat.getColor(this, R.color.white));  // 可选，改变文字颜色使其看起来更像不可点击状态，同样需定义对应颜色资源
+            detectPicture.setEnabled(false);  // 设置按钮不可点击
+            String uploadImageURL = new ConnectionUrl().getUrl()+"/image/process?image_id="+picture_default_name;
+            JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, uploadImageURL, null, response -> {
+                try {
+                    JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
                     if(apiResponse.isSuccess()){
                         m_type.setText(apiResponse.getData().getString("class_indict"));
                     }
@@ -131,7 +171,7 @@ public class UserTakePhoto extends AppCompatActivity {
                         Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
                         Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
                     }
-                } catch (UnsupportedEncodingException | JSONException e) {
+                } catch (JSONException e) {
                     e.printStackTrace();
                 } finally {
                     // 最终变为原来的样式
@@ -142,8 +182,18 @@ public class UserTakePhoto extends AppCompatActivity {
                 Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
                 restoreDetectPictureButton();
             });
-            MyApplication.getInstance().getRequestQueue().add(volleyMultipartRequest);
+            // 设置自定义超时时间
+            int timeoutMs = 30000; // 30 秒超时
+            int maxRetries = 1; // 最大重试次数
+            float backoffMultiplier = 1.0f; // 退避乘数
+            jsonObjectRequest.setRetryPolicy(new DefaultRetryPolicy(
+                    timeoutMs,
+                    maxRetries,
+                    backoffMultiplier
+            ));
+            MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
         });
+
 
         //默认获取岩柱信息
         getStratumName();
@@ -199,6 +249,11 @@ public class UserTakePhoto extends AppCompatActivity {
         detectPicture.setBackground(ContextCompat.getDrawable(this, R.drawable.button_blue));
         detectPicture.setTextColor(ContextCompat.getColor(this, R.color.white));
         detectPicture.setEnabled(true);
+    }
+    private void restoreImagePictureButton() {
+        imageUpload.setBackground(ContextCompat.getDrawable(this, R.drawable.button_blue));
+        imageUpload.setTextColor(ContextCompat.getColor(this, R.color.white));
+        imageUpload.setEnabled(true);
     }
     //启动相册
     private void uploadPicture() {

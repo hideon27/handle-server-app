@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="750dp"
     xmlns:android="http://schemas.android.com/apk/res/android">
 
     <RelativeLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_width="wrap_content"
+        android:layout_height="730dp"
         android:layout_marginTop="20dp"
         android:layout_centerHorizontal="true">
 
@@ -55,7 +55,7 @@
                 android:alpha="0.95"
                 tools:ignore="RtlSymmetry"
                 android:layout_alignParentStart="true"
-                android:layout_marginStart="140dp"
+                android:layout_marginStart="120dp"
                 />
 
         </RelativeLayout>
@@ -95,7 +95,7 @@
                 android:alpha="0.95"
                 tools:ignore="RtlSymmetry"
                 android:layout_alignParentStart="true"
-                android:layout_marginStart="140dp"
+                android:layout_marginStart="120dp"
                 />
 
         </RelativeLayout>
@@ -135,7 +135,7 @@
                 tools:ignore="RtlSymmetry"
                 android:inputType="numberDecimal"
                 android:layout_alignParentStart="true"
-                android:layout_marginStart="140dp"
+                android:layout_marginStart="120dp"
                 />
 
         </RelativeLayout>
@@ -175,7 +175,7 @@
                 tools:ignore="RtlSymmetry"
                 android:inputType="numberDecimal"
                 android:layout_alignParentStart="true"
-                android:layout_marginStart="140dp"
+                android:layout_marginStart="120dp"
                 />
 
         </RelativeLayout>
@@ -215,7 +215,7 @@
                 tools:ignore="RtlSymmetry"
                 android:inputType="numberDecimal"
                 android:layout_alignParentStart="true"
-                android:layout_marginStart="140dp"
+                android:layout_marginStart="120dp"
                 />
 
         </RelativeLayout>
@@ -254,7 +254,7 @@
                 android:alpha="0.95"
                 tools:ignore="RtlSymmetry"
                 android:layout_alignParentStart="true"
-                android:layout_marginStart="140dp"
+                android:layout_marginStart="120dp"
                 />
 
         </RelativeLayout>
@@ -295,7 +295,7 @@
                 android:focusable="false"
                 tools:ignore="NotSibling,RtlSymmetry"
                 android:layout_alignParentStart="true"
-                android:layout_marginStart="140dp"
+                android:layout_marginStart="120dp"
 
                 />
 
@@ -307,7 +307,7 @@
                 android:layout_centerVertical="true"
                 android:textSize="15sp"
                 android:layout_alignParentStart="true"
-                android:layout_marginStart="340dp"
+                android:layout_marginStart="320dp"
                 android:textColor="@color/white"
                 android:background="@drawable/button_blue"
                 android:layout_toEndOf="@+id/StratumEditText"/>
@@ -349,7 +349,7 @@
                 android:alpha="0.95"
                 tools:ignore="RtlSymmetry"
                 android:layout_alignParentStart="true"
-                android:layout_marginStart="140dp"
+                android:layout_marginStart="120dp"
                 />
 
         </RelativeLayout>
@@ -361,7 +361,7 @@
             android:padding="15dp"
             android:layout_below="@+id/selectByUploaderNum"
             android:layout_centerHorizontal="true"
-            android:layout_marginTop="40dp"
+            android:layout_marginTop="20dp"
             android:background="@drawable/button_blue"
             android:textSize="16sp"
             android:text="查询"

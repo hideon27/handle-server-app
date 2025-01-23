@@ -18,8 +18,8 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="40dp"
             android:adjustViewBounds="true"
-            android:maxWidth="300dp"
-            android:maxHeight="300dp"
+            android:maxWidth="200dp"
+            android:maxHeight="200dp"
             android:src="@drawable/sky2" />
 
 
@@ -33,9 +33,19 @@
             >
 
             <Button
+                android:id="@+id/tp_upload_picture"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="上传图像"
+                android:textColor="@color/white"
+                android:background="@drawable/button_blue"/>
+
+            <Button
                 android:id="@+id/tp_re_picture"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="30dp"
+                android:layout_toEndOf="@id/tp_upload_picture"
                 android:text="重新拍照"
                 android:textColor="@color/white"
                 android:background="@drawable/button_blue"/>
@@ -44,7 +54,7 @@
                 android:id="@+id/tp_reload_from_album"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="50dp"
+                android:layout_marginStart="30dp"
                 android:layout_toEndOf="@id/tp_re_picture"
                 android:background="@drawable/button_blue"
                 android:text="重新选择"
@@ -242,7 +252,7 @@
                 android:layout_marginStart="30dp"
                 android:layout_toEndOf="@id/detect"
                 android:background="@drawable/button_blue"
-                android:text="上传图片"
+                android:text="上传岩芯"
                 android:textColor="@color/white"/>
 
             <Button
