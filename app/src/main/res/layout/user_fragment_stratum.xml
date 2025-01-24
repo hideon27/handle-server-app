@@ -31,7 +31,7 @@
                 android:id="@+id/stratumSearchIdText"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
-                android:text="编号:"
+                android:text="ID:"
                 android:textSize="16sp"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="20dp"/>

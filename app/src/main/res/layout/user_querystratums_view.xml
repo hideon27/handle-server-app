@@ -293,10 +293,10 @@
             android:layout_below="@id/horizontal_guideline"
             android:layout_marginTop="580dp"
             android:layout_toLeftOf="@+id/vertical_guideline"
-            android:layout_marginEnd="30dp"
+            android:layout_marginEnd="70dp"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:text="修改信息"
+            android:text="修改"
             android:textColor="@color/white"
             android:background="@drawable/button_blue"/>
 
@@ -308,20 +308,20 @@
             android:layout_toRightOf="@+id/vertical_guideline"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="30dp"
+            android:layout_marginStart="70dp"
             android:background="@drawable/button_blue"
-            android:text="保存修改"
+            android:text="保存"
             android:textColor="@color/white"/>
 
         <Button
             android:id="@+id/deleteStratumInfo"
             android:layout_below="@id/horizontal_guideline"
-            android:layout_marginTop="640dp"
+            android:layout_marginTop="580dp"
             android:layout_width="100dp"
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
             android:background="@drawable/button_blue"
-            android:text="删除信息"
+            android:text="删除"
             android:layout_marginBottom="40dp"
             android:textColor="@color/white"/>
     </RelativeLayout>
