@@ -21,8 +21,8 @@ public class ConnectionUrl {
      * @throws IllegalArgumentException 如果URL无效
      */
     public String getUrl() {
-//        String url = URL_INNER_NET;
-        String url = "http://" + IP_AVD + ":" + PORT;
+        String url = URL_INNER_NET;
+        //String url = "http://" + IP_AVD + ":" + PORT;
         try {
             new URL(url); // 检查URL是否有效
         } catch (MalformedURLException e) {
