@@ -70,6 +70,36 @@ public class UserTakePhoto extends AppCompatActivity {
     private SharedPreferencesUtils sharedPreferencesUtils;
     String SID;
 
+    private static final Map<String, String> rockTypeMap = new HashMap<>();
+    static {
+        rockTypeMap.put("2-1A", "淤泥");
+        rockTypeMap.put("2-1B", "淤泥质土");
+        rockTypeMap.put("3-1", "粉细砂");
+        rockTypeMap.put("3-2", "中粗砂");
+        rockTypeMap.put("3-3", "砾砂");
+        rockTypeMap.put("4-2B", "淤泥质土");
+        rockTypeMap.put("4N-2", "可塑状黏性土");
+        rockTypeMap.put("4N-3", "硬塑-坚硬状黏性土");
+        rockTypeMap.put("5C-2", "硬塑-坚硬状黏性土(含红黏土）");
+        rockTypeMap.put("5H-2", "硬塑-坚硬状（砂质、砾质）黏性土");
+        rockTypeMap.put("5Z-2", "硬塑-坚硬状（砂质、砾质）黏性土");
+        rockTypeMap.put("6H", "岩浆岩全风化");
+        rockTypeMap.put("6Z", "变质岩全风化");
+        rockTypeMap.put("7-3", "粉砂岩、细砂岩、泥质粉砂岩强风化");
+        rockTypeMap.put("7C", "石灰岩强风化");
+        rockTypeMap.put("7H-A", "半岩半土状强风化");
+        rockTypeMap.put("7Z-A", "半岩半土状强风化");
+        rockTypeMap.put("7Z-B", "碎块状强风化");
+        rockTypeMap.put("8-1", "砾岩、粗砂岩、含砾粗砂岩中等风化");
+        rockTypeMap.put("8C-1", "泥炭质灰岩、泥灰岩中等风化");
+        rockTypeMap.put("8H", "岩浆岩中等风化");
+        rockTypeMap.put("9-1", "砾岩、粗砂岩、含砾粗砂岩微风化");
+        rockTypeMap.put("9-3", "粉砂岩、细砂岩、泥质粉砂岩微风化");
+        rockTypeMap.put("9C-2", "石灰岩、硅质灰岩微风化");
+        rockTypeMap.put("9H", "岩浆岩微风化");
+        rockTypeMap.put("9Z", "变质岩微风化");
+    }
+
     //拍照的launcher
     private ActivityResultLauncher<Uri> takePictureLauncher;
 
@@ -165,7 +195,8 @@ public class UserTakePhoto extends AppCompatActivity {
                 try {
                     JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
                     if(apiResponse.isSuccess()){
-                        m_type.setText(apiResponse.getData().getString("class_indict"));
+                        String classIndict = apiResponse.getData().getString("class_indict");
+                        m_type.setText(getFormattedTypeText(classIndict));
                     }
                     else {
                         Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
@@ -242,6 +273,14 @@ public class UserTakePhoto extends AppCompatActivity {
             startActivity(intent);
         });
 
+    }
+
+    private String getFormattedTypeText(String classIndict) {
+        String rockName = rockTypeMap.get(classIndict);
+        if (rockName != null) {
+            return classIndict + "(" + rockName + ")";
+        }
+        return classIndict;
     }
 
 

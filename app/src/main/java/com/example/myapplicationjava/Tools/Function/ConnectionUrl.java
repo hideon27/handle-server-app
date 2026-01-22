@@ -9,7 +9,8 @@ public class ConnectionUrl {
     private static final String IP_CLOUD_TEST = "118.178.138.167"; // 测试云服务器
     private static final String IP_LOCALHOST = "127.0.0.1"; // 本地
     private static final String IP_CLOUD_PROD = "110.40.170.232"; // 正式云服务器
-    private static final String URL_INNER_NET = "http://1nd0165zd5753.vicp.fun"; // 内网穿透服务器
+    //private static final String URL_INNER_NET = "http://1nd0165zd5753.vicp.fun"; // 内网穿透服务器
+    private static final String URL_INNER_NET = "http://ex106597nl620.vicp.fun";
     private static final String test = "http://103228282ibgn.vicp.fun";
     private static final String PORT = "3000";
 
