@@ -20,6 +20,7 @@ import com.android.volley.toolbox.StringRequest;
 import com.example.myapplicationjava.R;
 import com.example.myapplicationjava.Tools.Function.CheckIntegrityUtil;
 import com.example.myapplicationjava.Tools.Function.ConnectionUrl;
+import com.example.myapplicationjava.Tools.Function.CoreTypeMapper;
 import com.example.myapplicationjava.Tools.Function.JsonResponseHandler;
 import com.example.myapplicationjava.Tools.MyApplication;
 import com.example.myapplicationjava.Tools.Function.SharedPreferencesUtils;
@@ -38,6 +39,7 @@ public class UserQueryCoresView extends AppCompatActivity {
     private EditText photoNameShow, sidShow, startShow, endShow, depthShow, typeShow, timeShow, uploaderShow;
     private ImageView imageView;
     String imageId;
+    private String segTypeCode = "";
     private boolean isChange = false;
     private Button changeInfo, saveInfo, deleteInfo;
 
@@ -85,13 +87,14 @@ public class UserQueryCoresView extends AppCompatActivity {
                     end = jsonObject.getString("segEnd");
                     depth = jsonObject.getString("segLen");
                     type = jsonObject.getString("segType");
+                    segTypeCode = type;
                     showImage(imageId);
                     photoNameShow.setText(name);
                     sidShow.setText(sid);
                     startShow.setText(start);
                     endShow.setText(end);
                     depthShow.setText(depth);
-                    typeShow.setText(type);
+                    typeShow.setText(CoreTypeMapper.toDisplayName(type));
                     try {
                         SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSSXXX");
                         Date date = inputFormat.parse(time);
@@ -157,7 +160,8 @@ public class UserQueryCoresView extends AppCompatActivity {
             jsonObject.put("segStart", startShow.getText().toString().trim());
             jsonObject.put("segEnd", endShow.getText().toString().trim());
             jsonObject.put("segLen", depthShow.getText().toString().trim());
-            jsonObject.put("segType", typeShow.getText().toString().trim());
+            segTypeCode = typeShow.getText().toString().trim();
+            jsonObject.put("segType", segTypeCode);
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }
@@ -172,6 +176,7 @@ public class UserQueryCoresView extends AppCompatActivity {
                 endShow.setFocusable(false);
                 depthShow.setFocusable(false);
                 typeShow.setFocusable(false);
+                typeShow.setText(CoreTypeMapper.toDisplayName(segTypeCode));
                 isChange = false;
 
                 CheckIntegrityUtil checkIntegrityUtil = new CheckIntegrityUtil(this,sidShow.getText().toString().trim(),"",
@@ -254,6 +259,7 @@ public class UserQueryCoresView extends AppCompatActivity {
                 endShow.setFocusableInTouchMode(true);
                 depthShow.setFocusableInTouchMode(true);
                 typeShow.setFocusableInTouchMode(true);
+                typeShow.setText(segTypeCode);
             }
             else {
                 Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
