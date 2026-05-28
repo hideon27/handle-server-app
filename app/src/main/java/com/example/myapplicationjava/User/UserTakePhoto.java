@@ -33,7 +33,6 @@ import com.example.myapplicationjava.R;
 import com.example.myapplicationjava.Tools.Function.AlertDialogUtil;
 import com.example.myapplicationjava.Tools.Function.CheckIntegrityUtil;
 import com.example.myapplicationjava.Tools.Function.ConnectionUrl;
-import com.example.myapplicationjava.Tools.Function.CoreTypeMapper;
 import com.example.myapplicationjava.Tools.Function.JsonResponseHandler;
 import com.example.myapplicationjava.Tools.MyApplication;
 import com.example.myapplicationjava.Tools.Function.SharedPreferencesUtils;
@@ -70,7 +69,6 @@ public class UserTakePhoto extends AppCompatActivity {
 
     private SharedPreferencesUtils sharedPreferencesUtils;
     String SID;
-    private String detectedSegTypeCode = "";
 
     //拍照的launcher
     private ActivityResultLauncher<Uri> takePictureLauncher;
@@ -167,8 +165,7 @@ public class UserTakePhoto extends AppCompatActivity {
                 try {
                     JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
                     if(apiResponse.isSuccess()){
-                        detectedSegTypeCode = apiResponse.getData().getString("class_indict");
-                        m_type.setText(CoreTypeMapper.toDisplayName(detectedSegTypeCode));
+                        m_type.setText(apiResponse.getData().getString("class_indict"));
                     }
                     else {
                         Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
@@ -385,8 +382,7 @@ public class UserTakePhoto extends AppCompatActivity {
         String MStart = m_start.getText().toString().trim();
         String MEnd = m_end.getText().toString().trim();
         String MDepth = m_depth.getText().toString().trim();
-        String mTypeInput = m_type.getText().toString().trim();
-        String mType = getSegTypeForSubmit(mTypeInput);
+        String mType = m_type.getText().toString().trim();
         String sid = SIDname.getText().toString().trim();
         String stratumLen = stratum_len.getText().toString().trim();
 
@@ -443,14 +439,6 @@ public class UserTakePhoto extends AppCompatActivity {
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
         //请求插入数据到数据库
 
-    }
-
-    private String getSegTypeForSubmit(String typeText) {
-        String detectedDisplayName = CoreTypeMapper.toDisplayName(detectedSegTypeCode);
-        if (!detectedSegTypeCode.isEmpty() && detectedDisplayName.equals(typeText)) {
-            return detectedSegTypeCode;
-        }
-        return typeText;
     }
 
     @NonNull
