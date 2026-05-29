@@ -28,6 +28,8 @@ import com.example.myapplicationjava.Tools.Function.SharedPreferencesUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
@@ -71,7 +73,14 @@ public class UserQueryCoresView extends AppCompatActivity {
         deleteInfo = findViewById(R.id.deleteInfo);
 
 
-        String Url = new ConnectionUrl().getUrl()+"/change/showImageInfo?imageId="+imageId+"&pictureName="+pictureName;
+        String Url;
+        try {
+            Url = new ConnectionUrl().getUrl()+"/change/showImageInfo?imageId="
+                    + URLEncoder.encode(imageId, "UTF-8")
+                    + "&imageName=" + URLEncoder.encode(pictureName, "UTF-8");
+        } catch (UnsupportedEncodingException e) {
+            throw new RuntimeException(e);
+        }
         JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, Url,null, response -> {
             JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
             String name, path, time, uploader, sid, start, end, depth, type;
@@ -129,7 +138,7 @@ public class UserQueryCoresView extends AppCompatActivity {
     }
 
     public void showImage(String imageId) {
-        String imageUrl = new ConnectionUrl().getUrl()+"/images/" + imageId + ".jpg";
+        String imageUrl = new ConnectionUrl().getUrl()+"/images/" + imageId;
         StringRequest stringRequest = new StringRequest(Request.Method.GET, imageUrl, response -> {
             byte[] decodedString = Base64.decode(response, Base64.DEFAULT);
             Bitmap decodedByte = BitmapFactory.decodeByteArray(decodedString, 0, decodedString.length);
@@ -143,7 +152,7 @@ public class UserQueryCoresView extends AppCompatActivity {
 
 
     public void changInfoMethod() {
-        isUpBySelf(uploaderShow.getText().toString().trim());
+        isUpBySelf();
     }
 
     public void saveInfoMethod() {
@@ -206,7 +215,6 @@ public class UserQueryCoresView extends AppCompatActivity {
         JSONObject jsonObject = new JSONObject();
         try {
             jsonObject.put("imageId", imageId);
-            jsonObject.put("uploadNum", uploaderShow.getText().toString().trim());
         } catch (JSONException e) {
             throw new RuntimeException(e);
         }
@@ -240,43 +248,16 @@ public class UserQueryCoresView extends AppCompatActivity {
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
     }
 
-    public void isUpBySelf(String uploadNum) {
-
-        String token = sharedPreferencesUtils.getString("token", "");
-
-        String Url = new ConnectionUrl().getUrl()+"/change/updateImageInfo?uploadNum=" + uploadNum;
-
-
-        JsonObjectRequest jsonObjectRequest = new JsonObjectRequest(Request.Method.GET, Url,null, response -> {
-            JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
-            if (apiResponse.isSuccess()) {
-                Toast.makeText(this, "请修改！", Toast.LENGTH_SHORT).show();
-//                nameOld = photoNameShow.getText().toString().trim();
-                isChange = true;
-                photoNameShow.setFocusableInTouchMode(true);
-                sidShow.setFocusableInTouchMode(true);
-                startShow.setFocusableInTouchMode(true);
-                endShow.setFocusableInTouchMode(true);
-                depthShow.setFocusableInTouchMode(true);
-                typeShow.setFocusableInTouchMode(true);
-                typeShow.setText(segTypeCode);
-            }
-            else {
-                Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
-                Toast.makeText(this, "无法修改非自己上传的信息", Toast.LENGTH_SHORT).show();
-            }
-        }, error -> {
-            Log.e("HTTP Error", error.toString());
-            Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
-        }){
-            @Override
-            public Map<String, String> getHeaders() {
-                Map<String, String> headers = new HashMap<>();
-                headers.put("Authorization", "Bearer " + token);
-                return headers;
-            }
-        };
-        MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
-
+    public void isUpBySelf() {
+        // TODO: 后端当前文档未提供“是否允许修改本人上传图片”的替代接口。
+        Toast.makeText(this, "请修改！", Toast.LENGTH_SHORT).show();
+        isChange = true;
+        photoNameShow.setFocusableInTouchMode(true);
+        sidShow.setFocusableInTouchMode(true);
+        startShow.setFocusableInTouchMode(true);
+        endShow.setFocusableInTouchMode(true);
+        depthShow.setFocusableInTouchMode(true);
+        typeShow.setFocusableInTouchMode(true);
+        typeShow.setText(segTypeCode);
     }
 }

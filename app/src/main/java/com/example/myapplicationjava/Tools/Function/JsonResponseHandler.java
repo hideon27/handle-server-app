@@ -9,11 +9,13 @@ public class JsonResponseHandler {
         private boolean success;
         private String errorMessage;
         private JSONObject data;
+        private Object rawData;
 
-        public ApiResponse(boolean success, String errorMessage, JSONObject data) {
+        public ApiResponse(boolean success, String errorMessage, JSONObject data, Object rawData) {
             this.success = success;
             this.errorMessage = errorMessage;
             this.data = data;
+            this.rawData = rawData;
         }
 
         public boolean isSuccess() {
@@ -27,21 +29,36 @@ public class JsonResponseHandler {
         public JSONObject getData() {
             return data;
         }
+
+        public Object getRawData() {
+            return rawData;
+        }
+
+        public String getDataString() {
+            return rawData == null ? null : String.valueOf(rawData);
+        }
     }
 
     public static ApiResponse parseResponse(JSONObject response) {
         boolean success = false;
         String errorMessage = null;
         JSONObject data = null;
+        Object rawData = null;
 
         try {
-            success = response.getBoolean("success");
-            errorMessage = response.optString("errormsg", null); // 使用 optString 避免 JSONException
-            data = response.optJSONObject("data"); // 使用 optJSONObject 避免 JSONException
+            if (response.has("success")) {
+                success = response.getBoolean("success");
+                errorMessage = response.optString("errormsg", null);
+                rawData = response.opt("data");
+                data = response.optJSONObject("data");
+            } else {
+                success = response.optBoolean("state", false);
+                errorMessage = response.optString("msg", null);
+            }
         } catch (JSONException e) {
             e.printStackTrace();
         }
 
-        return new ApiResponse(success, errorMessage, data);
+        return new ApiResponse(success, errorMessage, data, rawData);
     }
 }

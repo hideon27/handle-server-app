@@ -58,7 +58,7 @@ public class UserQueryStratumsResult extends AppCompatActivity {
         //recycle控件
         recyclerView = findViewById(R.id.RecyclerViewUserQueryStratums);
 
-        //String Url = "http://118.178.138.167:3000/get/getImageInfo";   //接下来构建Url
+        //接下来构建Url
         String Url = new ConnectionUrl().getUrl()+"/get/getStratumInfo";
 
         if (!(stratumId.isEmpty() && stratumName.isEmpty() && stratumLen.isEmpty() && stratumAdd.isEmpty() && stratumPro.isEmpty() && stratumIntegrity.isEmpty())) {

@@ -111,17 +111,16 @@ public class Login extends AppCompatActivity {
         else{
         return new JsonObjectRequest(Request.Method.POST, loginUrlAdmin, userJson,
                 response -> {
-                    String token = null,userId = null;
+                    String token = null;
                     JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
                     if (apiResponse.isSuccess()) {
                         try {
                             token = apiResponse.getData().getString("token");
-                            userId = apiResponse.getData().getString("userId");
                         } catch (JSONException e) {
                             e.printStackTrace();
                         }
                         sharedPreferencesUtils.putString("token", token);
-                        sharedPreferencesUtils.putString("userId", userId);
+                        sharedPreferencesUtils.remove("userId");
                         sharedPreferencesUtils.putString("currentAccount", currentAccount);
 
                         Toast.makeText(this, "登录成功", Toast.LENGTH_SHORT).show();

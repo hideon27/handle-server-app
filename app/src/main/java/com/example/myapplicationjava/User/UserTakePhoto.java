@@ -33,6 +33,7 @@ import com.example.myapplicationjava.R;
 import com.example.myapplicationjava.Tools.Function.AlertDialogUtil;
 import com.example.myapplicationjava.Tools.Function.CheckIntegrityUtil;
 import com.example.myapplicationjava.Tools.Function.ConnectionUrl;
+import com.example.myapplicationjava.Tools.Function.CoreTypeMapper;
 import com.example.myapplicationjava.Tools.Function.JsonResponseHandler;
 import com.example.myapplicationjava.Tools.MyApplication;
 import com.example.myapplicationjava.Tools.Function.SharedPreferencesUtils;
@@ -46,9 +47,12 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.UnsupportedEncodingException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
@@ -69,6 +73,7 @@ public class UserTakePhoto extends AppCompatActivity {
 
     private SharedPreferencesUtils sharedPreferencesUtils;
     String SID;
+    private String detectedSegTypeCode = "";
 
     //拍照的launcher
     private ActivityResultLauncher<Uri> takePictureLauncher;
@@ -92,6 +97,7 @@ public class UserTakePhoto extends AppCompatActivity {
         detectPicture = findViewById(R.id.detect);
         upload = findViewById(R.id.submit_picture);
         SID_choose = findViewById(R.id.SID_Choose);
+        SID_choose.setEnabled(false);
         userTakePhotoInsertStratumButton = findViewById(R.id.userTakePhotoInsertStratumButton);
         //拿到按钮控件对象
 
@@ -165,13 +171,18 @@ public class UserTakePhoto extends AppCompatActivity {
                 try {
                     JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
                     if(apiResponse.isSuccess()){
-                        m_type.setText(apiResponse.getData().getString("class_indict"));
+                        detectedSegTypeCode = parseClassIndict(apiResponse.getData() == null ? null : apiResponse.getData().opt("class_indict"));
+                        if (detectedSegTypeCode.isEmpty()) {
+                            Toast.makeText(this, "未获取到识别类型", Toast.LENGTH_SHORT).show();
+                        } else {
+                            m_type.setText(CoreTypeMapper.toDisplayName(detectedSegTypeCode));
+                        }
                     }
                     else {
                         Log.e("Error", "Error message: " + apiResponse.getErrorMessage());
                         Toast.makeText(this, apiResponse.getErrorMessage(), Toast.LENGTH_SHORT).show();
                     }
-                } catch (JSONException e) {
+                } catch (Exception e) {
                     e.printStackTrace();
                 } finally {
                     // 最终变为原来的样式
@@ -197,7 +208,13 @@ public class UserTakePhoto extends AppCompatActivity {
 
         //默认获取岩柱信息
         getStratumName();
-        SID_choose.setOnClickListener(v -> showRadioButtonSearchDialog(stratum_name_array, stratum_id_array,stratum_len_array,SIDname,stratum_len)); //岩芯选择
+        SID_choose.setOnClickListener(v -> {
+            if (stratum_name_array == null || stratum_id_array == null || stratum_len_array == null || stratum_name_array.length == 0) {
+                Toast.makeText(this, "岩柱列表加载中，请稍后再试", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            showRadioButtonSearchDialog(stratum_name_array, stratum_id_array,stratum_len_array,SIDname,stratum_len);
+        }); //岩芯选择
 
         //注册回调
         takePictureLauncher = registerForActivityResult(new ActivityResultContracts.TakePicture(), result -> {
@@ -293,29 +310,50 @@ public class UserTakePhoto extends AppCompatActivity {
             JsonResponseHandler.ApiResponse apiResponse = JsonResponseHandler.parseResponse(response);
             if (apiResponse.isSuccess()) {
                 try {
-                    JSONArray jsonArray = apiResponse.getData().getJSONArray("result");
+                    JSONArray jsonArray = apiResponse.getData() == null ? null : apiResponse.getData().optJSONArray("result");
+                    if (jsonArray == null) {
+                        Toast.makeText(this, "岩柱列表数据为空", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
 //                    String[] StratumNames = new String[jsonArray.length()];
 //                    String[] StratumId = new String[jsonArray.length()];
 //                    String[] StratumLen = new String[jsonArray.length()];
                     //全局变量存储信息
-                    stratum_name_array = new String[jsonArray.length()];
-                    stratum_id_array = new String[jsonArray.length()];
-                    stratum_len_array = new String[jsonArray.length()];
+                    List<String> stratumNameList = new ArrayList<>();
+                    List<String> stratumIdList = new ArrayList<>();
+                    List<String> stratumLenList = new ArrayList<>();
 
                     for (int i = 0; i < jsonArray.length(); i++) {
-                        JSONObject jsonObject = jsonArray.getJSONObject(i);
+                        JSONObject jsonObject = jsonArray.optJSONObject(i);
+                        if (jsonObject == null) {
+                            continue;
+                        }
 //                        StratumNames[i] = jsonObject.getString("stratumName");
 //                        StratumId[i] = jsonObject.getString("stratumId");
 //                        StratumLen[i] = jsonObject.getString("stratumLen");
 
-                        stratum_name_array[i] = jsonObject.getString("stratumName");
-                        stratum_id_array[i] = jsonObject.getString("stratumId");
-                        stratum_len_array[i] = jsonObject.getString("stratumLen");
+                        String stratumName = jsonObject.optString("stratumName", "");
+                        String stratumId = jsonObject.optString("stratumId", "");
+                        String stratumLen = jsonObject.optString("stratumLen", "");
+                        if (stratumName.isEmpty() || stratumId.isEmpty()) {
+                            continue;
+                        }
+
+                        stratumNameList.add(stratumName);
+                        stratumIdList.add(stratumId);
+                        stratumLenList.add(stratumLen);
+                    }
+                    stratum_name_array = stratumNameList.toArray(new String[0]);
+                    stratum_id_array = stratumIdList.toArray(new String[0]);
+                    stratum_len_array = stratumLenList.toArray(new String[0]);
+                    SID_choose.setEnabled(stratum_name_array.length > 0);
+                    if (stratum_name_array.length == 0) {
+                        Toast.makeText(this, "没有可选择的岩柱", Toast.LENGTH_SHORT).show();
                     }
 //                    showRadioButtonDialog(StratumNames, StratumId, StratumLen);
 //                    showRadioButtonSearchDialog(StratumNames, StratumId,StratumLen,SIDname,stratum_len);
 
-                } catch (JSONException e) {
+                } catch (Exception e) {
                     e.printStackTrace();
                 }
             }
@@ -326,6 +364,7 @@ public class UserTakePhoto extends AppCompatActivity {
         }, error -> {
             Log.e("HTTP Error", error.toString());
             Toast.makeText(this, error.toString(), Toast.LENGTH_SHORT).show();
+            SID_choose.setEnabled(false);
         });
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
     }
@@ -382,7 +421,8 @@ public class UserTakePhoto extends AppCompatActivity {
         String MStart = m_start.getText().toString().trim();
         String MEnd = m_end.getText().toString().trim();
         String MDepth = m_depth.getText().toString().trim();
-        String mType = m_type.getText().toString().trim();
+        String mTypeInput = m_type.getText().toString().trim();
+        String mType = getSegTypeForSubmit(mTypeInput);
         String sid = SIDname.getText().toString().trim();
         String stratumLen = stratum_len.getText().toString().trim();
 
@@ -404,7 +444,7 @@ public class UserTakePhoto extends AppCompatActivity {
             return;
         }
 
-        if(Arrays.stream(stratum_id_array).noneMatch(sid::equals)) {
+        if(stratum_id_array == null || Arrays.stream(stratum_id_array).noneMatch(sid::equals)) {
             Toast.makeText(this, "岩柱不在数据库内，请先插入", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -439,6 +479,37 @@ public class UserTakePhoto extends AppCompatActivity {
         MyApplication.getInstance().getRequestQueue().add(jsonObjectRequest);
         //请求插入数据到数据库
 
+    }
+
+    private String getSegTypeForSubmit(String typeText) {
+        String detectedDisplayName = CoreTypeMapper.toDisplayName(detectedSegTypeCode);
+        if (!detectedSegTypeCode.isEmpty() && detectedDisplayName.equals(typeText)) {
+            return detectedSegTypeCode;
+        }
+        return typeText;
+    }
+
+    private String parseClassIndict(Object classIndict) {
+        if (classIndict == null || JSONObject.NULL.equals(classIndict)) {
+            return "";
+        }
+        if (classIndict instanceof JSONObject) {
+            JSONObject jsonObject = (JSONObject) classIndict;
+            // TODO: 后端文档中 class_indict 示例是对象，需人工确认对象内真实编码字段名。
+            String[] possibleKeys = {"code", "type", "label", "class", "result"};
+            for (String key : possibleKeys) {
+                String value = jsonObject.optString(key, "");
+                if (!value.isEmpty()) {
+                    return value;
+                }
+            }
+            Iterator<String> keys = jsonObject.keys();
+            if (keys.hasNext()) {
+                return jsonObject.optString(keys.next(), "");
+            }
+            return "";
+        }
+        return String.valueOf(classIndict);
     }
 
     @NonNull

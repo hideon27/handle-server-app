@@ -60,7 +60,7 @@ public class UserQueryCoresResults extends AppCompatActivity {
 
         //recycle控件
         recyclerView = findViewById(R.id.RecyclerViewUserQueryCores);
-        String Url = new ConnectionUrl().getUrl()+"/get/getImageInfo";
+        String Url = new ConnectionUrl().getUrl()+"/change/showImageInfo";
 
         if (!(imageId.isEmpty() && imageName.isEmpty() && segType.isEmpty() && segLen < 0 && segEnd < 0 && segStart < 0 && stratumId.isEmpty() && uploaderNum.isEmpty())) {
 

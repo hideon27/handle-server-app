@@ -1,15 +1,5 @@
-//plugins {
-//    id 'com.android.application' version '8.1.3' apply false
-//    id 'org.jetbrains.kotlin.android' version '1.8.10' apply false
-//    /*id("com.chaquo.python") version "15.0.1" apply false*/
-//
-//}
-//
-//
 plugins {
-    // 将AGP更新到最新稳定版本，例如8.4.0
-    id 'com.android.application' version '8.4.0' apply false
-    // 将Kotlin版本更新到与AGP 8.4.0兼容的版本，例如1.9.22
+    id 'com.android.application' version '8.1.3' apply false
     id 'org.jetbrains.kotlin.android' version '1.9.22' apply false
     /*id("com.chaquo.python") version "15.0.1" apply false*/
 }
